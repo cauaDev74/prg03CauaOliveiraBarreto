@@ -1,6 +1,5 @@
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
-import br.com.ifba.prg03cauaoliveirabarreto.enums.StatusPedido;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

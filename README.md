@@ -30,12 +30,26 @@ polimorfismo — conforme a disciplina avança.
 src/main/java/br/com/ifba/prg03cauaoliveirabarreto/
 ├── entity/        # Classes do domínio (Usuario, Cliente, Admin, Pedido, ItemPedido, Produto...)
 ├── interfaces/     # Contratos (ex.: Autenticavel)
+├── repository/     # Guarda e busca objetos do domínio (hoje em memória)
 ├── service/         # Regras de negócio que operam sobre o domínio
 ├── validar/        # Validações de dados de entrada
 └── view/           # Telas (Swing)
 
+src/main/resources/
+├── images/          # Imagens das telas (carregadas via getResource("/images/..."))
+└── META-INF/        # persistence.xml (configuração do JPA/Hibernate)
+
 src/test/java/...    # Testes JUnit, espelhando o pacote de cada classe testada
 ```
+
+## Configuração do banco de dados
+
+O projeto usa **JPA/Hibernate** com **PostgreSQL**. As credenciais **não são
+versionadas**:
+
+1. Copie `persistence.xml.exemplo` para `src/main/resources/META-INF/persistence.xml`
+2. Preencha `url`, `user` e `password` da sua conexão
+3. O `persistence.xml` real já está no `.gitignore` — só o `.exemplo` vai pro repositório
 
 ## Convenção de entrega
 

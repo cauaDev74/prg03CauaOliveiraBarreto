@@ -4,21 +4,44 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 import br.com.ifba.prg03cauaoliveirabarreto.interfaces.Autenticavel;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  *
  * @author Admin
  */
 //Classe Usuário
+//Mapeada como tabela "usuarios" (plural, convenção de nome de tabela no banco)
+@Entity
+@Table(name = "usuarios")
 public class Usuario implements Autenticavel {
-    
+
+    //Chave primária gerada pelo banco (auto-incremento)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     //Atributos
+    @Column(nullable = false, length = 100)
     private String nome;
+
+    @Column(nullable = false, unique = true, length = 14)
     private String cpf;
+
+    @Column(nullable = false, length = 100)
     private String email;
-    
+
     //Atributos de login
+    //login é único: é o que identifica o usuário (e o que o equals() compara)
+    @Column(nullable = false, unique = true, length = 50)
     private String login;
+
+    @Column(nullable = false)
     private String senha;
 
     //Construtor
@@ -37,6 +60,10 @@ public class Usuario implements Autenticavel {
     }
 
     //Getters e Setters
+    public Long getId() {
+        return id;
+    }
+
     public String getNome() {
         return nome;
     }

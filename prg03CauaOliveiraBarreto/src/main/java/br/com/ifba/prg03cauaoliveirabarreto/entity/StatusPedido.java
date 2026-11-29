@@ -1,4 +1,4 @@
-package br.com.ifba.prg03cauaoliveirabarreto.enums;
+package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
 public enum StatusPedido {
     ABERTO,
