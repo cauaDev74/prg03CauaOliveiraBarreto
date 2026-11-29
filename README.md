@@ -30,16 +30,22 @@ polimorfismo — conforme a disciplina avança.
 ```
 src/main/java/br/com/ifba/prg03cauaoliveirabarreto/
 ├── entity/        # Classes do domínio (Usuario, Cliente, Admin, Pedido, ItemPedido, Produto...)
+├── dao/            # DAOs específicos (UsuarioIDao + UsuarioDao): só o que é próprio de cada entidade
 ├── exception/      # Exceções do domínio (ex.: UsuarioNaoEncontradoException)
 ├── interfaces/     # Contratos (ex.: Autenticavel)
-├── repository/     # Guarda e busca objetos do domínio (em memória; as telas gravam via JPA)
+├── repository/     # Guarda e busca objetos do domínio (em memória; as telas gravam via DAO)
 ├── service/         # Regras de negócio que operam sobre o domínio
 ├── validar/        # Validações de dados de entrada
 └── view/           # Telas (Swing)
 
-src/main/java/br/com/ifba/infrastructure/util/
-├── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
-└── FlywayUtil.java # Aplica as migrations pendentes antes de a aplicação subir
+src/main/java/br/com/ifba/infrastructure/   # o que serve a todos os domínios
+├── entity/PersistenceEntity.java   # @MappedSuperclass com o id (toda entidade herda)
+├── dao/GenericIDao.java            # Contrato do CRUD: save, update, delete, findById, findAll
+├── dao/GenericDao.java             # Implementação única: EntityManager, transação, rollback e close
+├── exception/PersistenciaException.java  # Erro de persistência traduzido para o domínio
+└── util/
+    ├── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
+    └── FlywayUtil.java # Aplica as migrations pendentes antes de a aplicação subir
 
 src/main/resources/
 ├── db/migration/    # Migrations do Flyway (V1__..., V2__...): o histórico do banco

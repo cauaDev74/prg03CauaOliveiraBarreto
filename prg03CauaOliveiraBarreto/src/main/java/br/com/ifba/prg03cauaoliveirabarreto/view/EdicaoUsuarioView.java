@@ -4,11 +4,11 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
-import br.com.ifba.infrastructure.util.JPAUtil;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
 import br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuario;
-import jakarta.persistence.EntityManager;
 import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 
@@ -19,6 +19,9 @@ import javax.swing.JOptionPane;
 public class EdicaoUsuarioView extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EdicaoUsuarioView.class.getName());
+
+    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
+    private final UsuarioIDao usuarioDao = new UsuarioDao();
 
     //Usuário que está sendo editado
     private Usuario usuario;
@@ -131,49 +134,21 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
             return;
         }
 
-        EntityManager em = JPAUtil.getEntityManager();
+        usuario.setNome(nome);
+        usuario.setCpf(cpf);
+        usuario.setEmail(email);
+        usuario.setLogin(login);
+
         try {
-            em.getTransaction().begin();
-
-            //O registro pode ter sido removido depois que a listagem foi carregada.
-            //Sem esta checagem, o merge inseriria um registro novo em vez de atualizar.
-            if (em.find(Usuario.class, usuario.getId()) == null) {
-                throw new UsuarioNaoEncontradoException(usuario.getLogin());
-            }
-
-            usuario.setNome(nome);
-            usuario.setCpf(cpf);
-            usuario.setEmail(email);
-            usuario.setLogin(login);
-
-            //merge: o usuário veio de outra sessão (está "solto"), então o merge
-            //copia o estado dele para o registro existente
-            em.merge(usuario);
-            em.getTransaction().commit();
+            usuarioDao.update(usuario);
 
             JOptionPane.showMessageDialog(this, "Usuário atualizado.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
             dispose();
-        } catch (UsuarioNaoEncontradoException e) {
-            rollbackSeAtiva(em);
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        } catch (Exception e) {
-            rollbackSeAtiva(em);
+        } catch (PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao atualizar usuário", e);
-            JOptionPane.showMessageDialog(this,
-                    "Não foi possível atualizar o usuário. Verifique se o login ou o CPF já pertencem a outro cadastro e se o banco está disponível.",
-                    "Erro", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            em.close();
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSalvarActionPerformed
-
-    //Desfaz o que estava em andamento, mas só se a transação ainda estiver aberta
-    //(chamar rollback() numa transação já encerrada lançaria outro erro por cima do original)
-    private static void rollbackSeAtiva(EntityManager em) {
-        if (em.getTransaction().isActive()) {
-            em.getTransaction().rollback();
-        }
-    }
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         dispose();

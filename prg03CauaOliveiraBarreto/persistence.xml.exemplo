@@ -8,6 +8,7 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <!-- Entidades mapeadas -->
+        <class>br.com.ifba.infrastructure.entity.PersistenceEntity</class>
         <class>br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario</class>
 
         <properties>

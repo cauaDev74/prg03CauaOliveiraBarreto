@@ -4,10 +4,10 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
-import br.com.ifba.infrastructure.util.JPAUtil;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -19,6 +19,9 @@ import javax.swing.table.DefaultTableModel;
 public class ListagemUsuarioView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
+
+    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
+    private final UsuarioIDao usuarioDao = new UsuarioDao();
 
     //Modelo da tabela (criado pelo designer) e os usuários que ela mostra agora
     private DefaultTableModel modeloTabela;
@@ -111,74 +114,32 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         }
     }
 
-    //Consulta no banco com JPQL e atualiza a tabela.
-    //Campo de busca vazio: traz todos. Com texto: filtra pelo nome (cláusula where).
+    //Consulta pelo DAO e atualiza a tabela.
+    //Campo de busca vazio: traz todos. Com texto: filtra pelo nome.
     private void buscar() {
         String termo = txtBusca.getText().trim();
 
-        //Só leitura: não precisa de transação
-        EntityManager em = JPAUtil.getEntityManager();
         try {
-            List<Usuario> usuarios;
-            if (termo.isEmpty()) {
-                usuarios = em.createQuery("select u from Usuario u order by u.nome", Usuario.class)
-                        .getResultList();
-            } else {
-                usuarios = em.createQuery(
-                        "select u from Usuario u where lower(u.nome) like :termo order by u.nome", Usuario.class)
-                        .setParameter("termo", "%" + termo.toLowerCase() + "%")
-                        .getResultList();
-            }
-            carregarTabela(usuarios);
-        } catch (Exception e) {
+            carregarTabela(usuarioDao.findByNome(termo));
+        } catch (PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao consultar usuários", e);
             //A tabela continua como estava, mas o usuário fica sabendo que a consulta falhou
-            JOptionPane.showMessageDialog(this,
-                    "Não foi possível consultar os usuários. Verifique a conexão com o banco.",
-                    "Erro", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            em.close();
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    //Remove do banco. Busca antes: o remove() só aceita um objeto gerenciado por
-    //este EntityManager, e o registro pode já ter sido apagado por outra tela.
+    //Remove pelo DAO (que busca o registro antes e trata o erro de persistência)
     private void remover(Usuario selecionado) {
-        EntityManager em = JPAUtil.getEntityManager();
         try {
-            em.getTransaction().begin();
-
-            Usuario encontrado = em.find(Usuario.class, selecionado.getId());
-            if (encontrado == null) {
-                throw new UsuarioNaoEncontradoException(selecionado.getLogin());
-            }
-            em.remove(encontrado);
-
-            em.getTransaction().commit();
+            usuarioDao.delete(selecionado);
             JOptionPane.showMessageDialog(this, "Usuário removido.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-        } catch (UsuarioNaoEncontradoException e) {
-            rollbackSeAtiva(em);
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        } catch (Exception e) {
-            rollbackSeAtiva(em);
+        } catch (PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao remover usuário", e);
-            JOptionPane.showMessageDialog(this,
-                    "Não foi possível remover o usuário.",
-                    "Erro", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            em.close();
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
 
         //Recarrega do banco de qualquer jeito: a tabela mostra o que realmente existe
         buscar();
-    }
-
-    //Desfaz o que estava em andamento, mas só se a transação ainda estiver aberta
-    //(chamar rollback() numa transação já encerrada lançaria outro erro por cima do original)
-    private static void rollbackSeAtiva(EntityManager em) {
-        if (em.getTransaction().isActive()) {
-            em.getTransaction().rollback();
-        }
     }
 
     //Quando a tela de cadastro/edição fecha, a listagem recarrega do banco
