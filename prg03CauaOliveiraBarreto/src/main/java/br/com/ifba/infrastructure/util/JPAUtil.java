@@ -10,8 +10,16 @@ import jakarta.persistence.Persistence;
 public class JPAUtil {
 
     //O nome é o mesmo definido no persistence.xml
-    private static final EntityManagerFactory FACTORY =
-            Persistence.createEntityManagerFactory("prg03PU");
+    private static final EntityManagerFactory FACTORY;
+
+    //Com hbm2ddl.auto=validate o Hibernate confere o schema assim que a fábrica
+    //nasce, então as migrations precisam ter rodado antes. O Main já chama o
+    //Flyway; aqui garante a ordem mesmo quando uma tela é executada direto
+    //(o Flyway ignora o que já foi aplicado, então chamar de novo é seguro).
+    static {
+        FlywayUtil.migrar();
+        FACTORY = Persistence.createEntityManagerFactory("prg03PU");
+    }
 
     //Cada chamada devolve um EntityManager novo (o "garçom"), para ser
     //fechado por quem usou (finally).

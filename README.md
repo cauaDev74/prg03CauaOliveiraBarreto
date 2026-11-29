@@ -22,6 +22,7 @@ polimorfismo — conforme a disciplina avança.
 - **Spring Boot** — framework de back-end (em construção ao longo da matéria)
 - **JUnit 5** — testes unitários
 - **Maven** — build e dependências
+- **Flyway** — versionamento do banco (migrations em SQL)
 - **Git/GitHub** — uma branch `feature/atividade-XX-nome` por atividade, com PR para `main`
 
 ## Estrutura
@@ -37,9 +38,11 @@ src/main/java/br/com/ifba/prg03cauaoliveirabarreto/
 └── view/           # Telas (Swing)
 
 src/main/java/br/com/ifba/infrastructure/util/
-└── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
+├── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
+└── FlywayUtil.java # Aplica as migrations pendentes antes de a aplicação subir
 
 src/main/resources/
+├── db/migration/    # Migrations do Flyway (V1__..., V2__...): o histórico do banco
 ├── images/          # Imagens das telas (carregadas via getResource("/images/..."))
 └── META-INF/        # persistence.xml (configuração do JPA/Hibernate)
 
@@ -54,6 +57,7 @@ versionadas**:
 1. Copie `persistence.xml.exemplo` para `src/main/resources/META-INF/persistence.xml`
 2. Preencha `url`, `user` e `password` da sua conexão
 3. O `persistence.xml` real já está no `.gitignore` — só o `.exemplo` vai pro repositório
+4. O schema é criado pelas **migrations** (`db/migration`), aplicadas pelo Flyway ao iniciar a aplicação; o Hibernate só valida (`hbm2ddl.auto=validate`). Nunca edite uma migration já aplicada: corrija com uma nova.
 
 ## Convenção de entrega
 
