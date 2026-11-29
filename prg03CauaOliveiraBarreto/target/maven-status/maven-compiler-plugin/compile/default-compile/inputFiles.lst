@@ -1,4 +1,11 @@
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\dao\GenericDao.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\dao\GenericIDao.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\entity\PersistenceEntity.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\exception\PersistenciaException.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\util\FlywayUtil.java
 C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\infrastructure\util\JPAUtil.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\prg03cauaoliveirabarreto\dao\UsuarioDao.java
+C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\prg03cauaoliveirabarreto\dao\UsuarioIDao.java
 C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\prg03cauaoliveirabarreto\entity\Admin.java
 C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\prg03cauaoliveirabarreto\entity\Cliente.java
 C:\Users\Admin\Documents\prg03CauaOliveiraBarreto\prg03CauaOliveiraBarreto\src\main\java\br\com\ifba\prg03cauaoliveirabarreto\entity\ItemPedido.java

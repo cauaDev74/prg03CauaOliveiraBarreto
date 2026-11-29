@@ -1,4 +1,5 @@
 br\com\ifba\prg03cauaoliveirabarreto\service\ControleAcesso.class
+br\com\ifba\prg03cauaoliveirabarreto\dao\UsuarioDao.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView$3.class
 br\com\ifba\prg03cauaoliveirabarreto\interfaces\Autenticavel.class
 br\com\ifba\prg03cauaoliveirabarreto\view\CadastroView.class
@@ -6,14 +7,20 @@ br\com\ifba\prg03cauaoliveirabarreto\view\LoginView$1.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView$1.class
 br\com\ifba\prg03cauaoliveirabarreto\Prg03CauaOliveiraBarreto.class
 br\com\ifba\infrastructure\util\JPAUtil.class
+br\com\ifba\infrastructure\entity\PersistenceEntity.class
 br\com\ifba\prg03cauaoliveirabarreto\validar\ValidarUsuario.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView.class
 br\com\ifba\prg03cauaoliveirabarreto\entity\Pedido.class
+br\com\ifba\infrastructure\util\FlywayUtil.class
 br\com\ifba\prg03cauaoliveirabarreto\view\EdicaoUsuarioView.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView$2.class
 br\com\ifba\prg03cauaoliveirabarreto\view\CadastroView$1.class
+br\com\ifba\infrastructure\dao\GenericIDao.class
 br\com\ifba\prg03cauaoliveirabarreto\entity\Admin.class
 br\com\ifba\prg03cauaoliveirabarreto\exception\UsuarioNaoEncontradoException.class
+br\com\ifba\prg03cauaoliveirabarreto\dao\UsuarioIDao.class
+br\com\ifba\infrastructure\dao\GenericDao.class
+br\com\ifba\infrastructure\exception\PersistenciaException.class
 br\com\ifba\prg03cauaoliveirabarreto\entity\StatusPedido.class
 br\com\ifba\prg03cauaoliveirabarreto\entity\ItemPedido.class
 br\com\ifba\prg03cauaoliveirabarreto\repository\UsuarioRepositorio.class

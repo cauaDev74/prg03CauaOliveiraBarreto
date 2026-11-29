@@ -3,12 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import br.com.ifba.prg03cauaoliveirabarreto.interfaces.Autenticavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 /**
@@ -19,12 +17,8 @@ import jakarta.persistence.Table;
 //Mapeada como tabela "usuarios" (plural, convenção de nome de tabela no banco)
 @Entity
 @Table(name = "usuarios")
-public class Usuario implements Autenticavel {
-
-    //Chave primária gerada pelo banco (auto-incremento)
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+//O id vem de PersistenceEntity (herança), não é declarado aqui
+public class Usuario extends PersistenceEntity implements Autenticavel {
 
     //Atributos
     @Column(nullable = false, length = 100)
@@ -33,8 +27,13 @@ public class Usuario implements Autenticavel {
     @Column(nullable = false, unique = true, length = 14)
     private String cpf;
 
-    @Column(nullable = false, length = 100)
+    //unique: espelha a V3 (uk_usuarios_email)
+    @Column(nullable = false, unique = true, length = 100)
     private String email;
+
+    //Opcional: espelha a V2 (coluna telefone, aceita NULL)
+    @Column(length = 20)
+    private String telefone;
 
     //Atributos de login
     //login é único: é o que identifica o usuário (e o que o equals() compara)
@@ -60,10 +59,6 @@ public class Usuario implements Autenticavel {
     }
 
     //Getters e Setters
-    public Long getId() {
-        return id;
-    }
-
     public String getNome() {
         return nome;
     }
@@ -86,6 +81,14 @@ public class Usuario implements Autenticavel {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
     }
 
     public String getLogin() {

@@ -5,10 +5,11 @@
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
 
-import br.com.ifba.infrastructure.util.JPAUtil;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuario;
-import jakarta.persistence.EntityManager;
 
 import javax.swing.JOptionPane;
 
@@ -19,6 +20,9 @@ import javax.swing.JOptionPane;
 public class CadastroView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroView.class.getName());
+
+    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
+    private final UsuarioIDao usuarioDao = new UsuarioDao();
 
     /**
      * Creates new form CadastroView
@@ -233,27 +237,14 @@ public class CadastroView extends javax.swing.JFrame {
         usuario.setLogin(login);
         usuario.setSenha(senha);
 
-        //Grava no banco: toda escrita acontece dentro de uma transação
-        EntityManager em = JPAUtil.getEntityManager();
+        //Grava pelo DAO: a tela só monta o objeto e avisa o usuário
         try {
-            em.getTransaction().begin();
-            em.persist(usuario);
-            em.getTransaction().commit();
-
+            usuarioDao.save(usuario);
             JOptionPane.showMessageDialog(null, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-        } catch (Exception e) {
-            //Rasga a comanda: nada do que estava em andamento é gravado
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
+        } catch (PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao cadastrar usuário", e);
             //Não finge que deu certo: avisa que o cadastro não foi feito
-            JOptionPane.showMessageDialog(null,
-                    "Não foi possível cadastrar o usuário. Verifique se o login ou o CPF já estão cadastrados e se o banco está disponível.",
-                    "Erro", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            //Encerra o atendimento daquela mesa, dando certo ou errado
-            em.close();
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnCadastrarActionPerformed
