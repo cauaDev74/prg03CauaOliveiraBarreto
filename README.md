@@ -29,11 +29,15 @@ polimorfismo — conforme a disciplina avança.
 ```
 src/main/java/br/com/ifba/prg03cauaoliveirabarreto/
 ├── entity/        # Classes do domínio (Usuario, Cliente, Admin, Pedido, ItemPedido, Produto...)
+├── exception/      # Exceções do domínio (ex.: UsuarioNaoEncontradoException)
 ├── interfaces/     # Contratos (ex.: Autenticavel)
-├── repository/     # Guarda e busca objetos do domínio (hoje em memória)
+├── repository/     # Guarda e busca objetos do domínio (em memória; as telas gravam via JPA)
 ├── service/         # Regras de negócio que operam sobre o domínio
 ├── validar/        # Validações de dados de entrada
 └── view/           # Telas (Swing)
+
+src/main/java/br/com/ifba/infrastructure/util/
+└── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
 
 src/main/resources/
 ├── images/          # Imagens das telas (carregadas via getResource("/images/..."))

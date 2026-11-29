@@ -1,6 +1,7 @@
 package br.com.ifba.prg03cauaoliveirabarreto.repository;
 
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
+import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,12 +30,57 @@ class UsuarioRepositorioTest {
         assertEquals(caua, repositorio.buscarPorLogin("caua"));
     }
 
+    //Regra que dispara a exceção: login que não existe no repositório
+
     @Test
-    void buscarPorLogin_loginInexistente_devolveNull() {
+    void buscarPorLogin_loginInexistente_lancaUsuarioNaoEncontradoException() {
         UsuarioRepositorio repositorio = new UsuarioRepositorio();
         repositorio.cadastrar(new Usuario("Cauã", "111.111.111-11", "caua", "caua@email.com", "1234"));
 
-        assertNull(repositorio.buscarPorLogin("naoexiste"));
+        UsuarioNaoEncontradoException excecao = assertThrows(
+                UsuarioNaoEncontradoException.class,
+                () -> repositorio.buscarPorLogin("naoexiste"));
+
+        //A mensagem explica o que aconteceu e com qual dado
+        assertEquals("Usuário não encontrado: naoexiste", excecao.getMessage());
+    }
+
+    @Test
+    void buscarPorLogin_repositorioVazio_lancaUsuarioNaoEncontradoException() {
+        UsuarioRepositorio repositorio = new UsuarioRepositorio();
+
+        assertThrows(UsuarioNaoEncontradoException.class,
+                () -> repositorio.buscarPorLogin("caua"));
+    }
+
+    @Test
+    void buscarPorLogin_loginExistente_naoLancaExcecao() {
+        UsuarioRepositorio repositorio = new UsuarioRepositorio();
+        Usuario caua = new Usuario("Cauã", "111.111.111-11", "caua", "caua@email.com", "1234");
+        repositorio.cadastrar(caua);
+
+        //Caminho normal: nada é lançado e o usuário certo volta
+        assertDoesNotThrow(() -> repositorio.buscarPorLogin("caua"));
+        assertEquals(caua, repositorio.buscarPorLogin("caua"));
+    }
+
+    @Test
+    void buscarPorLoginVarrendoLista_loginInexistente_lancaUsuarioNaoEncontradoException() {
+        UsuarioRepositorio repositorio = new UsuarioRepositorio();
+        repositorio.cadastrar(new Usuario("Cauã", "111.111.111-11", "caua", "caua@email.com", "1234"));
+
+        assertThrows(UsuarioNaoEncontradoException.class,
+                () -> repositorio.buscarPorLoginVarrendoLista("naoexiste"));
+    }
+
+    @Test
+    void buscarPorLoginVarrendoLista_loginExistente_naoLancaExcecao() {
+        UsuarioRepositorio repositorio = new UsuarioRepositorio();
+        Usuario caua = new Usuario("Cauã", "111.111.111-11", "caua", "caua@email.com", "1234");
+        repositorio.cadastrar(caua);
+
+        assertDoesNotThrow(() -> repositorio.buscarPorLoginVarrendoLista("caua"));
+        assertEquals(caua, repositorio.buscarPorLoginVarrendoLista("caua"));
     }
 
     @Test

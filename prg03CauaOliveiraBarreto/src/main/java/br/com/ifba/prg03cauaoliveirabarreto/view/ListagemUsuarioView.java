@@ -4,10 +4,11 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.util.JPAUtil;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorio;
+import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
+import jakarta.persistence.EntityManager;
 import java.util.List;
-import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -18,9 +19,6 @@ import javax.swing.table.DefaultTableModel;
 public class ListagemUsuarioView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
-
-    //Por enquanto lê do repositório em memória; na Parte 2 vira JPA/Hibernate
-    private final UsuarioRepositorio repositorio = new UsuarioRepositorio();
 
     //Modelo da tabela (criado pelo designer) e os usuários que ela mostra agora
     private DefaultTableModel modeloTabela;
@@ -37,7 +35,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         modeloTabela = (DefaultTableModel) tabelaUsuarios.getModel();
         setSize(700, 400);
         setLocationRelativeTo(null);
-        carregarTabela(repositorio.listarTodos());
+        buscar();
     }
 
     /**
@@ -113,14 +111,97 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         }
     }
 
+    //Consulta no banco com JPQL e atualiza a tabela.
+    //Campo de busca vazio: traz todos. Com texto: filtra pelo nome (cláusula where).
+    private void buscar() {
+        String termo = txtBusca.getText().trim();
+
+        //Só leitura: não precisa de transação
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            List<Usuario> usuarios;
+            if (termo.isEmpty()) {
+                usuarios = em.createQuery("select u from Usuario u order by u.nome", Usuario.class)
+                        .getResultList();
+            } else {
+                usuarios = em.createQuery(
+                        "select u from Usuario u where lower(u.nome) like :termo order by u.nome", Usuario.class)
+                        .setParameter("termo", "%" + termo.toLowerCase() + "%")
+                        .getResultList();
+            }
+            carregarTabela(usuarios);
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, "Falha ao consultar usuários", e);
+            //A tabela continua como estava, mas o usuário fica sabendo que a consulta falhou
+            JOptionPane.showMessageDialog(this,
+                    "Não foi possível consultar os usuários. Verifique a conexão com o banco.",
+                    "Erro", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            em.close();
+        }
+    }
+
+    //Remove do banco. Busca antes: o remove() só aceita um objeto gerenciado por
+    //este EntityManager, e o registro pode já ter sido apagado por outra tela.
+    private void remover(Usuario selecionado) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+
+            Usuario encontrado = em.find(Usuario.class, selecionado.getId());
+            if (encontrado == null) {
+                throw new UsuarioNaoEncontradoException(selecionado.getLogin());
+            }
+            em.remove(encontrado);
+
+            em.getTransaction().commit();
+            JOptionPane.showMessageDialog(this, "Usuário removido.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+        } catch (UsuarioNaoEncontradoException e) {
+            rollbackSeAtiva(em);
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            rollbackSeAtiva(em);
+            logger.log(java.util.logging.Level.SEVERE, "Falha ao remover usuário", e);
+            JOptionPane.showMessageDialog(this,
+                    "Não foi possível remover o usuário.",
+                    "Erro", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            em.close();
+        }
+
+        //Recarrega do banco de qualquer jeito: a tabela mostra o que realmente existe
+        buscar();
+    }
+
+    //Desfaz o que estava em andamento, mas só se a transação ainda estiver aberta
+    //(chamar rollback() numa transação já encerrada lançaria outro erro por cima do original)
+    private static void rollbackSeAtiva(EntityManager em) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+    }
+
+    //Quando a tela de cadastro/edição fecha, a listagem recarrega do banco
+    private java.awt.event.WindowAdapter recarregarAoFechar() {
+        return new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                buscar();
+            }
+        };
+    }
+
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
-        //TODO (Parte 2): vira uma consulta real no banco
-        Usuario encontrado = repositorio.buscarPorLogin(txtBusca.getText());
-        carregarTabela(encontrado != null ? List.of(encontrado) : repositorio.listarTodos());
+        buscar();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        new CadastroView().setVisible(true);
+        CadastroView cadastro = new CadastroView();
+        //Por padrão a tela de cadastro encerra a aplicação inteira ao fechar;
+        //aqui ela só fecha a si mesma
+        cadastro.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        cadastro.addWindowListener(recarregarAoFechar());
+        cadastro.setVisible(true);
     }//GEN-LAST:event_btnNovoActionPerformed
 
     private void tabelaUsuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabelaUsuariosMouseClicked
@@ -132,19 +213,16 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         Usuario selecionado = usuariosExibidos.get(linha);
 
         if (coluna == COLUNA_EDITAR) {
-            //EdicaoUsuarioView é um JPanel: aparece dentro de um diálogo
-            JDialog dialogo = new JDialog(this, "Editar usuário", true);
-            dialogo.setContentPane(new EdicaoUsuarioView(selecionado));
-            dialogo.pack();
-            dialogo.setLocationRelativeTo(this);
-            dialogo.setVisible(true);
+            //EdicaoUsuarioView é um JFrame (não um JPanel): abre como janela própria
+            EdicaoUsuarioView edicao = new EdicaoUsuarioView(selecionado);
+            edicao.addWindowListener(recarregarAoFechar());
+            edicao.setVisible(true);
         } else if (coluna == COLUNA_REMOVER) {
             int resposta = JOptionPane.showConfirmDialog(this,
                     "Deseja excluir o usuário " + selecionado.getNome() + "?",
                     "Confirmar exclusão", JOptionPane.YES_NO_OPTION);
             if (resposta == JOptionPane.YES_OPTION) {
-                //TODO (Parte 2): remover de verdade no banco
-                JOptionPane.showMessageDialog(this, "A exclusão será implementada na Parte 2.");
+                remover(selecionado);
             }
         }
     }//GEN-LAST:event_tabelaUsuariosMouseClicked

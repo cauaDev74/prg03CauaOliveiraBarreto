@@ -5,9 +5,10 @@
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
 
+import br.com.ifba.infrastructure.util.JPAUtil;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorio;
 import br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuario;
+import jakarta.persistence.EntityManager;
 
 import javax.swing.JOptionPane;
 
@@ -232,10 +233,28 @@ public class CadastroView extends javax.swing.JFrame {
         usuario.setLogin(login);
         usuario.setSenha(senha);
 
-        UsuarioRepositorio repositorio = new UsuarioRepositorio();
-        repositorio.cadastrar(usuario);
+        //Grava no banco: toda escrita acontece dentro de uma transação
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.persist(usuario);
+            em.getTransaction().commit();
 
-        JOptionPane.showMessageDialog(null, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception e) {
+            //Rasga a comanda: nada do que estava em andamento é gravado
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            logger.log(java.util.logging.Level.SEVERE, "Falha ao cadastrar usuário", e);
+            //Não finge que deu certo: avisa que o cadastro não foi feito
+            JOptionPane.showMessageDialog(null,
+                    "Não foi possível cadastrar o usuário. Verifique se o login ou o CPF já estão cadastrados e se o banco está disponível.",
+                    "Erro", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            //Encerra o atendimento daquela mesa, dando certo ou errado
+            em.close();
+        }
 
     }//GEN-LAST:event_btnCadastrarActionPerformed
 

@@ -6,6 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="a4ea9e1e-6640-4b94-95f0-724bdfde6b20" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/CadastroView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/CadastroView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/EdicaoUsuarioView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/EdicaoUsuarioView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/ListagemUsuarioView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/ListagemUsuarioView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorioTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorioTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,6 +30,65 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.11422893127867505" />
+      <entry key="MS500" value="0.6479704827166668" />
+      <entry key="S2" value="0.897199051281889" />
+      <entry key="S5" value="0.9575369069975262" />
+      <entry key="S10" value="0.9785381479521001" />
+      <entry key="S30" value="0.9927942512160848" />
+      <entry key="S60" value="0.9963906117663317" />
+      <entry key="M2" value="0.9981936744772187" />
+      <entry key="M5" value="0.9992770778758199" />
+      <entry key="M10" value="0.9996384735872363" />
+      <entry key="M15" value="0.9997589678667851" />
+      <entry key="M30" value="0.9998794766704561" />
+      <entry key="H1" value="0.9999397365193845" />
+      <entry key="H2" value="0.9999698678057177" />
+      <entry key="H4" value="0.9999849337893635" />
+      <entry key="D1" value="0.9999974889491305" />
+      <entry key="W1" value="0.9999996412780612" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5,
