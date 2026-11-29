@@ -5,11 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a4ea9e1e-6640-4b94-95f0-724bdfde6b20" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorio.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/br/com/ifba/prg03cauaoliveirabarreto/repository/UsuarioRepositorioTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/entity/Pedido.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/entity/Pedido.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/entity/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/entity/Usuario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/CadastroView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/view/CadastroView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/enums/StatusPedido.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/ifba/prg03cauaoliveirabarreto/entity/StatusPedido.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/br/com/ifba/prg03cauaoliveirabarreto/entity/PedidoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/br/com/ifba/prg03cauaoliveirabarreto/entity/PedidoTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/br/com/ifba/prg03cauaoliveirabarreto/entity/Pedido.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/br/com/ifba/prg03cauaoliveirabarreto/entity/Pedido.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/br/com/ifba/prg03cauaoliveirabarreto/entity/Usuario.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/br/com/ifba/prg03cauaoliveirabarreto/entity/Usuario.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/br/com/ifba/prg03cauaoliveirabarreto/enums/StatusPedido.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedidoTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedidoTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.PedidoTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.PedidoTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioHierarquiaTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioHierarquiaTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorioTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorioTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.service.ControleAcessoTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.service.ControleAcessoTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuarioTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuarioTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedidoTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedidoTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.PedidoTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.PedidoTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioHierarquiaTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioHierarquiaTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.entity.UsuarioTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorioTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.repository.UsuarioRepositorioTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.service.ControleAcessoTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.service.ControleAcessoTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuarioTest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/target/surefire-reports/br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuarioTest.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/test-classes/br/com/ifba/prg03cauaoliveirabarreto/entity/PedidoTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/test-classes/br/com/ifba/prg03cauaoliveirabarreto/entity/PedidoTest.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +49,10 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5,
   &quot;fromUser&quot;: false
@@ -41,11 +68,12 @@
     "JUnit.UsuarioHierarquiaTest.executor": "Run",
     "JUnit.java in prg03CauaOliveiraBarreto.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/atividade-13-polimorfismo",
+    "git-widget-placeholder": "feature/atividade-16-JPA+Hibernate",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Admin/Documents/prg03CauaOliveiraBarreto/prg03CauaOliveiraBarreto",

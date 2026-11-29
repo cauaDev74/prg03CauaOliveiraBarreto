@@ -1,6 +1,5 @@
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
-import br.com.ifba.prg03cauaoliveirabarreto.enums.StatusPedido;
 import java.util.ArrayList;
 import java.util.List;
 
