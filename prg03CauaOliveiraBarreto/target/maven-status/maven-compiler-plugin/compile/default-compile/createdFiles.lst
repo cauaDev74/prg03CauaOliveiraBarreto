@@ -9,6 +9,7 @@ br\com\ifba\infrastructure\util\JPAUtil.class
 br\com\ifba\prg03cauaoliveirabarreto\validar\ValidarUsuario.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView.class
 br\com\ifba\prg03cauaoliveirabarreto\entity\Pedido.class
+br\com\ifba\infrastructure\util\FlywayUtil.class
 br\com\ifba\prg03cauaoliveirabarreto\view\EdicaoUsuarioView.class
 br\com\ifba\prg03cauaoliveirabarreto\view\ListagemUsuarioView$2.class
 br\com\ifba\prg03cauaoliveirabarreto\view\CadastroView$1.class
