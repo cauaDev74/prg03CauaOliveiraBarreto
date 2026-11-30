@@ -1,7 +1,8 @@
 /prg03CauaOliveiraBarreto/nbproject/
 
-# Credenciais do banco: nunca versionar (o versionado é o persistence.xml.exemplo)
+# Credenciais do banco: nunca versionar (o versionado são os arquivos .exemplo)
 /prg03CauaOliveiraBarreto/src/main/resources/META-INF/persistence.xml
+/prg03CauaOliveiraBarreto/src/main/resources/application.properties
 
 # Build do Maven
 target/
