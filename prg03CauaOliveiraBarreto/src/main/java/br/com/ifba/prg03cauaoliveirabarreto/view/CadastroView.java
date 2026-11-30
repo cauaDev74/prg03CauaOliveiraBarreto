@@ -11,11 +11,13 @@ import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 
 import javax.swing.JOptionPane;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author Admin
  */
+@Component
 public class CadastroView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroView.class.getName());

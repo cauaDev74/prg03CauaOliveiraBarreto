@@ -8,11 +8,13 @@ import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import javax.swing.JOptionPane;
+import org.springframework.stereotype.Component;
         
 /**
  *
  * @author Admin
  */
+@Component
 public class LoginView extends javax.swing.JFrame {
 
     private final UsuarioIController controller;

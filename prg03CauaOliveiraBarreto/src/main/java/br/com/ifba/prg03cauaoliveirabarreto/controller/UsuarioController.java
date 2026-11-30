@@ -4,8 +4,10 @@ import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.service.UsuarioIService;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.stereotype.Controller;
 
 /** Encaminha as solicitações da View ao Service, sem regras de negócio. */
+@Controller
 public class UsuarioController implements UsuarioIController {
     private final UsuarioIService service;
 

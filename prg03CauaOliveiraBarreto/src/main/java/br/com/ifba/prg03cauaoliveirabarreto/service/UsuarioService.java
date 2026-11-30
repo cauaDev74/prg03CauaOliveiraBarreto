@@ -6,8 +6,10 @@ import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.stereotype.Service;
 
 /** Regras de negócio de usuário. A infraestrutura é recebida pelo construtor. */
+@Service
 public class UsuarioService implements UsuarioIService {
     private final UsuarioIDao dao;
 

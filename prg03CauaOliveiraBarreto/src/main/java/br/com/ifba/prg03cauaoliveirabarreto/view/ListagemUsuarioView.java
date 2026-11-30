@@ -9,11 +9,13 @@ import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author Admin
  */
+@Component
 public class ListagemUsuarioView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
