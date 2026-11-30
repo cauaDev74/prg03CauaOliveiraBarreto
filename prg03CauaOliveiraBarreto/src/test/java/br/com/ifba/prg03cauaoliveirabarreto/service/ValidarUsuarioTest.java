@@ -42,17 +42,17 @@ class ValidarUsuarioTest {
     }
 
     @Test
-    void senhaForte_deveRetornarTrue_paraSenhaComTamanhoMinimo() {
-        assertTrue(ValidarUsuario.senhaForte("123456"));
+    void senhaTemTamanhoMinimo_deveRetornarTrue_paraSenhaComTamanhoMinimo() {
+        assertTrue(ValidarUsuario.senhaTemTamanhoMinimo("123456"));
     }
 
     @Test
-    void senhaForte_deveRetornarFalse_paraSenhaMenorQueMinimo() {
-        assertFalse(ValidarUsuario.senhaForte("123"));
+    void senhaTemTamanhoMinimo_deveRetornarFalse_paraSenhaMenorQueMinimo() {
+        assertFalse(ValidarUsuario.senhaTemTamanhoMinimo("123"));
     }
 
     @Test
-    void senhaForte_deveRetornarFalse_paraSenhaNula() {
-        assertFalse(ValidarUsuario.senhaForte(null));
+    void senhaTemTamanhoMinimo_deveRetornarFalse_paraSenhaNula() {
+        assertFalse(ValidarUsuario.senhaTemTamanhoMinimo(null));
     }
 }

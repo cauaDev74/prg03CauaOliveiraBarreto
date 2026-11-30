@@ -1,13 +1,13 @@
 package br.com.ifba.prg03cauaoliveirabarreto;
 
 import br.com.ifba.infrastructure.util.FlywayUtil;
-import br.com.ifba.usuario.controller.UsuarioController;
-import br.com.ifba.usuario.controller.UsuarioIController;
-import br.com.ifba.usuario.dao.UsuarioDao;
-import br.com.ifba.usuario.dao.UsuarioIDao;
-import br.com.ifba.usuario.service.UsuarioIService;
-import br.com.ifba.usuario.service.UsuarioService;
-import br.com.ifba.usuario.view.LoginView;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioController;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
+import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
+import br.com.ifba.prg03cauaoliveirabarreto.service.UsuarioIService;
+import br.com.ifba.prg03cauaoliveirabarreto.service.UsuarioService;
+import br.com.ifba.prg03cauaoliveirabarreto.view.LoginView;
 
 /**
  * Ponto de composição: é o único lugar que conhece as classes concretas.

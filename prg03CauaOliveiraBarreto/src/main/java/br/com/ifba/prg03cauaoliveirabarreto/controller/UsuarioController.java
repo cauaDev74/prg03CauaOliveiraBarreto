@@ -16,20 +16,26 @@ public class UsuarioController implements UsuarioIController {
 
     /** Encaminha o cadastro do usuário ao serviço. */
     @Override
-    public Usuario save(Usuario u) {
-        return service.save(u);
+    public Usuario save(Usuario usuario) {
+        return service.save(usuario);
     }
 
     /** Encaminha a atualização do usuário ao serviço. */
     @Override
-    public Usuario update(Usuario u) {
-        return service.update(u);
+    public Usuario update(Usuario usuario) {
+        return service.update(usuario);
     }
 
     /** Encaminha a remoção do usuário ao serviço. */
     @Override
-    public void delete(Usuario u) {
-        service.delete(u);
+    public void delete(Usuario usuario) {
+        service.delete(usuario);
+    }
+
+    /** Encaminha a busca por id ao serviço. */
+    @Override
+    public Usuario findById(Long id) {
+        return service.findById(id);
     }
 
     /** Encaminha a busca de todos os usuários ao serviço. */

@@ -5,6 +5,8 @@
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 
@@ -45,7 +47,7 @@ public class CadastroView extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         lblLinkLogin = new javax.swing.JLabel();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        chkAceitoTermos = new javax.swing.JCheckBox();
         txtSenha = new javax.swing.JPasswordField();
         txtConfirmaSenha = new javax.swing.JPasswordField();
         jLabel6 = new javax.swing.JLabel();
@@ -82,8 +84,8 @@ public class CadastroView extends javax.swing.JFrame {
             }
         });
 
-        jCheckBox1.setText("Concordo com os termos de serviço");
-        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
+        chkAceitoTermos.setText("Concordo com os termos de serviço");
+        chkAceitoTermos.addActionListener(this::chkAceitoTermosActionPerformed);
 
         jLabel6.setText("Confirmar senha:");
 
@@ -142,7 +144,7 @@ public class CadastroView extends javax.swing.JFrame {
                                     .addComponent(lblLinkLogin, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(btnCadastrar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(59, 59, 59))
-                            .addComponent(jCheckBox1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(chkAceitoTermos, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(116, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -175,7 +177,7 @@ public class CadastroView extends javax.swing.JFrame {
                     .addComponent(txtConfirmaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6))
                 .addGap(18, 18, 18)
-                .addComponent(jCheckBox1)
+                .addComponent(chkAceitoTermos)
                 .addGap(18, 18, 18)
                 .addComponent(btnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -187,37 +189,61 @@ public class CadastroView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        //Coleta de dados
-        String name = txtNome.getText();
-        String cpf = txtCpf.getText();
-        String email = txtEmail.getText();
-        String login = txtLogin.getText();
-        String senha = new String(txtSenha.getPassword());
-        String senhaConfirmar = new String(txtConfirmaSenha.getPassword());
-        
-        if (!jCheckBox1.isSelected()) {
-            JOptionPane.showMessageDialog(this, "Você precisa concordar com os termos de serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
+        if (!formularioEstaConfirmado()) {
             return;
         }
-        if (!senha.equals(senhaConfirmar)) {
-            JOptionPane.showMessageDialog(this, "As senhas não correspondem.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
+        if (salvarComFeedback(montarUsuario())) {
+            dispose();
         }
+    }//GEN-LAST:event_btnCadastrarActionPerformed
+
+    //Termos aceitos e senhas iguais: as duas conferências que só a tela conhece
+    //(as regras do cadastro em si ficam no Service)
+    private boolean formularioEstaConfirmado() {
+        if (!chkAceitoTermos.isSelected()) {
+            mostrarErro("Você precisa concordar com os termos de serviço.");
+            return false;
+        }
+        if (!lerSenha().equals(lerConfirmacaoSenha())) {
+            mostrarErro("As senhas não correspondem.");
+            return false;
+        }
+        return true;
+    }
+
+    private Usuario montarUsuario() {
         Usuario usuario = new Usuario();
-        usuario.setNome(name);
-        usuario.setCpf(cpf);
-        usuario.setEmail(email);
-        usuario.setLogin(login);
-        usuario.setSenha(senha);
+        usuario.setNome(txtNome.getText());
+        usuario.setCpf(txtCpf.getText());
+        usuario.setEmail(txtEmail.getText());
+        usuario.setLogin(txtLogin.getText());
+        usuario.setSenha(lerSenha());
+        return usuario;
+    }
+
+    //true se salvou; false se o Service/DAO recusou (a mensagem de erro já foi mostrada)
+    private boolean salvarComFeedback(Usuario usuario) {
         try {
             controller.save(usuario);
             JOptionPane.showMessageDialog(this, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-            dispose();
-        } catch (IllegalArgumentException | br.com.ifba.infrastructure.exception.PersistenciaException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            return true;
+        } catch (NegocioException | PersistenciaException e) {
+            mostrarErro(e.getMessage());
+            return false;
         }
+    }
 
-    }//GEN-LAST:event_btnCadastrarActionPerformed
+    private String lerSenha() {
+        return new String(txtSenha.getPassword());
+    }
+
+    private String lerConfirmacaoSenha() {
+        return new String(txtConfirmaSenha.getPassword());
+    }
+
+    private void mostrarErro(String mensagem) {
+        JOptionPane.showMessageDialog(this, mensagem, "Erro", JOptionPane.ERROR_MESSAGE);
+    }
 
     private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
         // TODO add your handling code here:
@@ -235,9 +261,9 @@ public class CadastroView extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_lblLinkLoginMouseClicked
 
-    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+    private void chkAceitoTermosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAceitoTermosActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox1ActionPerformed
+    }//GEN-LAST:event_chkAceitoTermosActionPerformed
 
     private void txtCpfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCpfActionPerformed
         // TODO add your handling code here:
@@ -274,7 +300,7 @@ public class CadastroView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
-    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JCheckBox chkAceitoTermos;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

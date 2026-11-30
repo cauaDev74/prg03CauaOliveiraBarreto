@@ -29,17 +29,15 @@ polimorfismo — conforme a disciplina avança.
 
 ```
 src/main/java/br/com/ifba/
-├── usuario/                      # domínio: uma camada por pacote, classe e interface juntas
+├── prg03cauaoliveirabarreto/     # o domínio: uma camada por pacote, classe e interface juntas
+│   ├── Prg03CauaOliveiraBarreto.java  # main: monta a pilha e injeta as dependências
 │   ├── view/                     # Telas Swing (só conhecem o UsuarioIController)
 │   ├── controller/               # UsuarioIController + UsuarioController (só repassa ao Service)
 │   ├── service/                  # UsuarioIService + UsuarioService (regras de negócio), ValidarUsuario, ControleAcesso
 │   ├── dao/                      # UsuarioIDao + UsuarioDao (acesso aos dados)
-│   ├── entity/                   # Usuario, Cliente, Admin
+│   ├── entity/                   # Usuario, Cliente, Admin, Pedido, ItemPedido, StatusPedido, Produto
 │   ├── exception/                # UsuarioNaoEncontradoException
 │   └── interfaces/               # Contratos (ex.: Autenticavel)
-├── pedido/entity/                # Pedido, ItemPedido, StatusPedido
-├── produto/entity/               # Produto
-├── prg03cauaoliveirabarreto/     # Prg03CauaOliveiraBarreto (main): monta a pilha e injeta as dependências
 └── infrastructure/               # o que serve a todos os domínios
     ├── entity/PersistenceEntity.java   # @MappedSuperclass com o id (toda entidade herda)
     ├── dao/GenericIDao.java            # Contrato do CRUD: save, update, delete, findById, findAll

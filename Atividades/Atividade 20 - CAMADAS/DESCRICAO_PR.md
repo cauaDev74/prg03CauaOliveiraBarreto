@@ -2,13 +2,13 @@
 
 ## O que foi feito
 - **Camadas completas** para o domínio `usuario`: `view → controller → service → dao`, cada uma conversando com a de baixo só pela interface (`UsuarioIController`, `UsuarioIService`, `UsuarioIDao`).
-- **Pacotes padronizados** `br.com.ifba.<dominio>.<camada>` (antes as classes estavam em `br.com.ifba.prg03cauaoliveirabarreto.*`). `Pedido`/`ItemPedido` foram para `pedido.entity` e `Produto` para `produto.entity`.
+- **Pacotes:** as camadas ficam dentro do pacote do domínio, `br.com.ifba.prg03cauaoliveirabarreto.<camada>` (`view`, `controller`, `service`, `dao`, `entity`, `exception`, `interfaces`). Só `br.com.ifba.infrastructure` fica de fora, porque serve a todos os domínios. `Pedido`/`ItemPedido`/`StatusPedido` e `Produto` ficam em `prg03cauaoliveirabarreto.entity`.
 - **Regras de negócio no Service**, sinalizadas com `NegocioException` (nova, em `infrastructure.exception`): campos obrigatórios, CPF, senha mínima, palavras proibidas e login único. As telas capturam `NegocioException`/`PersistenciaException` e só mostram a mensagem.
 - **Injeção de dependência por construtor** em todas as camadas; o `main` monta a pilha (`UsuarioDao → UsuarioService → UsuarioController → LoginView`).
 - **`findById`** adicionado ao Service e ao Controller, completando o vocabulário padrão (`save`, `update`, `delete`, `findById`, `findAll`).
 - **Testes sem banco:** `FakeUsuarioDao` (lista em memória) + `UsuarioServiceTest` (regras do Service) + `UsuarioControllerTest` (o Controller só repassa).
 
-## Task 06 — isolamento da view (busca na pasta `usuario/view`)
+## Task 06 — isolamento da view (busca na pasta `view`)
 | Busca | Resultado |
 |---|---|
 | `EntityManager` | nenhuma ocorrência |
