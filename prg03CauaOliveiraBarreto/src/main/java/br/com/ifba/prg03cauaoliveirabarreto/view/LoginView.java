@@ -43,8 +43,8 @@ public class LoginView extends javax.swing.JFrame {
         txtSenha = new javax.swing.JPasswordField();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        lblResultado1 = new javax.swing.JLabel();
-        lblResultado2 = new javax.swing.JLabel();
+        lblLoginDigitado = new javax.swing.JLabel();
+        lblStatusAcesso = new javax.swing.JLabel();
         lblLinkCadastro = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -78,9 +78,9 @@ public class LoginView extends javax.swing.JFrame {
 
         jLabel2.setText("PASSWORD:");
 
-        lblResultado1.setBackground(new java.awt.Color(204, 153, 0));
+        lblLoginDigitado.setBackground(new java.awt.Color(204, 153, 0));
 
-        lblResultado2.setBackground(new java.awt.Color(102, 102, 102));
+        lblStatusAcesso.setBackground(new java.awt.Color(102, 102, 102));
 
         lblLinkCadastro.setForeground(new java.awt.Color(0, 102, 204));
         lblLinkCadastro.setText("Não tem conta? Cadastre-se");
@@ -111,8 +111,8 @@ public class LoginView extends javax.swing.JFrame {
                                         .addComponent(jLabel2)
                                         .addComponent(txtLogin, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)
                                         .addComponent(txtSenha))
-                                    .addComponent(lblResultado2, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblResultado1, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addComponent(lblStatusAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblLoginDigitado, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(173, 173, 173)
                         .addComponent(lblLinkCadastro)))
@@ -136,9 +136,9 @@ public class LoginView extends javax.swing.JFrame {
                 .addGap(11, 11, 11)
                 .addComponent(lblLinkCadastro)
                 .addGap(18, 18, 18)
-                .addComponent(lblResultado1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblLoginDigitado, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblResultado2, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblStatusAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33))
         );
 
@@ -146,17 +146,15 @@ public class LoginView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        //Coleta os dados do input
         String loginDigitado = txtLogin.getText();
         String senhaDigitada = new String(txtSenha.getPassword());
 
         boolean acessoLiberado = controller.autenticar(loginDigitado, senhaDigitada);
 
-        //Mostra o resultado
-        lblResultado1.setText("Login: " + loginDigitado);
+        lblLoginDigitado.setText("Login: " + loginDigitado);
 
         if (acessoLiberado) {
-            lblResultado2.setText("Status: Liberado");
+            lblStatusAcesso.setText("Status: Liberado");
             JOptionPane.showMessageDialog(
                     null,
                     "Acesso liberado!",
@@ -166,7 +164,7 @@ public class LoginView extends javax.swing.JFrame {
             new ListagemUsuarioView(controller).setVisible(true);
             dispose();
         } else {
-            lblResultado2.setText("Status: Negado");
+            lblStatusAcesso.setText("Status: Negado");
             JOptionPane.showMessageDialog(
                     null,
                     "Acesso negado!",
@@ -223,8 +221,8 @@ public class LoginView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblLinkCadastro;
-    private javax.swing.JLabel lblResultado1;
-    private javax.swing.JLabel lblResultado2;
+    private javax.swing.JLabel lblLoginDigitado;
+    private javax.swing.JLabel lblStatusAcesso;
     private javax.swing.JTextField txtLogin;
     private javax.swing.JPasswordField txtSenha;
     // End of variables declaration//GEN-END:variables

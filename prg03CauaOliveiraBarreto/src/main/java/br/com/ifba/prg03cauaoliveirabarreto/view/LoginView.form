@@ -65,8 +65,8 @@
                                       <Component id="txtLogin" pref="199" max="32767" attributes="0"/>
                                       <Component id="txtSenha" alignment="0" max="32767" attributes="0"/>
                                   </Group>
-                                  <Component id="lblResultado2" alignment="0" min="-2" pref="199" max="-2" attributes="0"/>
-                                  <Component id="lblResultado1" alignment="0" min="-2" pref="199" max="-2" attributes="0"/>
+                                  <Component id="lblStatusAcesso" alignment="0" min="-2" pref="199" max="-2" attributes="0"/>
+                                  <Component id="lblLoginDigitado" alignment="0" min="-2" pref="199" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -98,9 +98,9 @@
               <EmptySpace min="-2" pref="11" max="-2" attributes="0"/>
               <Component id="lblLinkCadastro" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="lblResultado1" min="-2" pref="33" max="-2" attributes="0"/>
+              <Component id="lblLoginDigitado" min="-2" pref="33" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="lblResultado2" min="-2" pref="29" max="-2" attributes="0"/>
+              <Component id="lblStatusAcesso" min="-2" pref="29" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -149,14 +149,14 @@
         <Property name="text" type="java.lang.String" value="PASSWORD:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JLabel" name="lblResultado1">
+    <Component class="javax.swing.JLabel" name="lblLoginDigitado">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="0" green="99" red="cc" type="rgb"/>
         </Property>
       </Properties>
     </Component>
-    <Component class="javax.swing.JLabel" name="lblResultado2">
+    <Component class="javax.swing.JLabel" name="lblStatusAcesso">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="66" green="66" red="66" type="rgb"/>

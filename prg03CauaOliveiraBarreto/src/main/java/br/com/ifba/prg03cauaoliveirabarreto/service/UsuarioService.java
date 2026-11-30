@@ -1,5 +1,6 @@
 package br.com.ifba.prg03cauaoliveirabarreto.service;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
 import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
@@ -40,22 +41,22 @@ public class UsuarioService implements UsuarioIService {
     }
 
     /** Verifica os campos obrigatórios e as regras de nome, CPF e senha. */
-    private void validarDados(Usuario u, boolean validarSenha) {
-        if (u == null || vazio(u.getNome()) || vazio(u.getCpf()) || vazio(u.getEmail())
-                || vazio(u.getLogin()) || (validarSenha && vazio(u.getSenha()))) {
-            throw new IllegalArgumentException("Preencha todos os campos obrigatórios.");
+    private void validarDados(Usuario usuario, boolean validarSenha) {
+        if (usuario == null || vazio(usuario.getNome()) || vazio(usuario.getCpf()) || vazio(usuario.getEmail())
+                || vazio(usuario.getLogin()) || (validarSenha && vazio(usuario.getSenha()))) {
+            throw new NegocioException("Preencha todos os campos obrigatórios.");
         }
-        if (!ValidarUsuario.cpfValido(u.getCpf())) {
-            throw new IllegalArgumentException("CPF inválido.");
+        if (!ValidarUsuario.cpfValido(usuario.getCpf())) {
+            throw new NegocioException("CPF inválido.");
         }
-        if (validarSenha && !ValidarUsuario.senhaForte(u.getSenha())) {
-            throw new IllegalArgumentException("Senha muito fraca (mínimo 6 caracteres).");
+        if (validarSenha && !ValidarUsuario.senhaTemTamanhoMinimo(usuario.getSenha())) {
+            throw new NegocioException("Senha muito fraca (mínimo 6 caracteres).");
         }
-        if (validarSenha && ValidarUsuario.contemPalavraProibida(u.getSenha())) {
-            throw new IllegalArgumentException("A senha contém uma palavra não permitida.");
+        if (validarSenha && ValidarUsuario.contemPalavraProibida(usuario.getSenha())) {
+            throw new NegocioException("A senha contém uma palavra não permitida.");
         }
-        if (ValidarUsuario.contemPalavraProibida(u.getNome())) {
-            throw new IllegalArgumentException("O nome contém uma palavra não permitida.");
+        if (ValidarUsuario.contemPalavraProibida(usuario.getNome())) {
+            throw new NegocioException("O nome contém uma palavra não permitida.");
         }
     }
 
@@ -69,7 +70,7 @@ public class UsuarioService implements UsuarioIService {
         try {
             Usuario existente = dao.findByLogin(usuario.getLogin().trim());
             if (usuario.getId() == null || !usuario.getId().equals(existente.getId())) {
-                throw new IllegalArgumentException("Este login já está cadastrado.");
+                throw new NegocioException("Este login já está cadastrado.");
             }
         } catch (UsuarioNaoEncontradoException esperado) {
             // Login disponível.
@@ -80,6 +81,12 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public void delete(Usuario usuario) {
         dao.delete(usuario);
+    }
+
+    /** Busca um usuário pelo identificador. */
+    @Override
+    public Usuario findById(Long id) {
+        return dao.findById(id);
     }
 
     /** Retorna todos os usuários cadastrados. */

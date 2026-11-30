@@ -4,6 +4,8 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import javax.swing.BorderFactory;
@@ -127,7 +129,7 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Usuário atualizado.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
             dispose();
-        } catch (IllegalArgumentException | br.com.ifba.infrastructure.exception.PersistenciaException e) {
+        } catch (NegocioException | PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao atualizar usuário", e);
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }

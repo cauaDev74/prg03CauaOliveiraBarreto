@@ -15,6 +15,9 @@ public interface UsuarioIController {
     /** Remove o usuário informado. */
     void delete(Usuario usuario);
 
+    /** Busca um usuário pelo identificador (null se não existir). */
+    Usuario findById(Long id);
+
     /** Retorna todos os usuários cadastrados. */
     List<Usuario> findAll();
 

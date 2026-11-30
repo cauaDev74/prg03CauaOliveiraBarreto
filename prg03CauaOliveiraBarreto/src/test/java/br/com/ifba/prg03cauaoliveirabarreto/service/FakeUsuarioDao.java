@@ -1,5 +1,6 @@
 package br.com.ifba.prg03cauaoliveirabarreto.service;
 
+import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
@@ -30,15 +31,24 @@ class FakeUsuarioDao implements UsuarioIDao {
             }
         }
 
-        throw new UsuarioNaoEncontradoException(String.valueOf(usuario.getId()));
+        throw registroNaoEncontrado(usuario);
     }
 
-    /** Remove da lista o usuário que possui o mesmo ID. */
+    /** Remove o usuário com o mesmo ID; como o GenericDao, falha se ele não existir. */
     @Override
     public void delete(Usuario usuario) {
-        usuarios.removeIf(
+        boolean removido = usuarios.removeIf(
                 existente -> existente.getId().equals(usuario.getId())
         );
+        if (!removido) {
+            throw registroNaoEncontrado(usuario);
+        }
+    }
+
+    /** Mesmo erro do GenericDao, para o Service reagir igual com qualquer DAO que receba. */
+    private PersistenciaException registroNaoEncontrado(Usuario usuario) {
+        return new PersistenciaException(
+                "Registro não encontrado (id " + usuario.getId() + "). Ele pode ter sido removido por outra tela.");
     }
 
     /** Retorna o usuário com o ID informado ou null se não existir. */

@@ -1,4 +1,4 @@
-package br.com.ifba.usuario.controller;
+package br.com.ifba.prg03cauaoliveirabarreto.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.com.ifba.infrastructure.exception.NegocioException;
-import br.com.ifba.usuario.entity.Usuario;
-import br.com.ifba.usuario.service.UsuarioIService;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
+import br.com.ifba.prg03cauaoliveirabarreto.service.UsuarioIService;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
