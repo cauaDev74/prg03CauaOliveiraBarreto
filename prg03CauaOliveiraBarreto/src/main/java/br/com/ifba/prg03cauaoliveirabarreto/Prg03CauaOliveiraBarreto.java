@@ -1,23 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package br.com.ifba.prg03cauaoliveirabarreto;
 
 import br.com.ifba.infrastructure.util.FlywayUtil;
-import br.com.ifba.prg03cauaoliveirabarreto.view.LoginView;
+import br.com.ifba.usuario.controller.UsuarioController;
+import br.com.ifba.usuario.controller.UsuarioIController;
+import br.com.ifba.usuario.dao.UsuarioDao;
+import br.com.ifba.usuario.dao.UsuarioIDao;
+import br.com.ifba.usuario.service.UsuarioIService;
+import br.com.ifba.usuario.service.UsuarioService;
+import br.com.ifba.usuario.view.LoginView;
 
 /**
- *
- * @author Admin
+ * Ponto de composição: é o único lugar que conhece as classes concretas.
+ * Monta a pilha de baixo para cima e entrega cada peça pronta à de cima
+ * (injeção de dependência por construtor).
  */
 public class Prg03CauaOliveiraBarreto {
-
     public static void main(String[] args) {
-        //1º: o Flyway garante que o banco está atualizado (antes de qualquer tela)
         FlywayUtil.migrar();
 
-        //2º: só depois a aplicação sobe
-        java.awt.EventQueue.invokeLater(() -> new LoginView().setVisible(true));
+        UsuarioIDao dao = new UsuarioDao();
+        UsuarioIService service = new UsuarioService(dao);
+        UsuarioIController controller = new UsuarioController(service);
+
+        java.awt.EventQueue.invokeLater(() -> new LoginView(controller).setVisible(true));
     }
 }

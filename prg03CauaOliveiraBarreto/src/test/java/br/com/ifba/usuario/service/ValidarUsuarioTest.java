@@ -1,5 +1,6 @@
-package br.com.ifba.prg03cauaoliveirabarreto.validar;
+package br.com.ifba.usuario.service;
 
+import br.com.ifba.usuario.service.ValidarUsuario;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

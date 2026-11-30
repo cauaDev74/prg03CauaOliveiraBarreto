@@ -4,6 +4,8 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
+
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import javax.swing.JOptionPane;
         
@@ -12,13 +14,16 @@ import javax.swing.JOptionPane;
  * @author Admin
  */
 public class LoginView extends javax.swing.JFrame {
+
+    private final UsuarioIController controller;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginView.class.getName());
 
     /**
      * Creates new form LoginView
      */
-    public LoginView() {
+    public LoginView(UsuarioIController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
     }
 
@@ -145,13 +150,7 @@ public class LoginView extends javax.swing.JFrame {
         String loginDigitado = txtLogin.getText();
         String senhaDigitada = new String(txtSenha.getPassword());
 
-        //Usuário "cadastrado" de referência (simula um usuário já existente)
-        Usuario usuario = new Usuario();
-        usuario.setLogin("cauã");
-        usuario.setSenha("1234");
-
-        //Chama o método da interface Autenticavel
-        boolean acessoLiberado = usuario.autenticar(loginDigitado, senhaDigitada);
+        boolean acessoLiberado = controller.autenticar(loginDigitado, senhaDigitada);
 
         //Mostra o resultado
         lblResultado1.setText("Login: " + loginDigitado);
@@ -164,6 +163,8 @@ public class LoginView extends javax.swing.JFrame {
                     "Sucesso",
                     JOptionPane.INFORMATION_MESSAGE
             );
+            new ListagemUsuarioView(controller).setVisible(true);
+            dispose();
         } else {
             lblResultado2.setText("Status: Negado");
             JOptionPane.showMessageDialog(
@@ -184,7 +185,7 @@ public class LoginView extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSenhaActionPerformed
 
     private void lblLinkCadastroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkCadastroMouseClicked
-        CadastroView cadastro = new CadastroView();
+        CadastroView cadastro = new CadastroView(controller);
         cadastro.setVisible(true);
         
         this.dispose();
@@ -212,7 +213,7 @@ public class LoginView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LoginView().setVisible(true));
+        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

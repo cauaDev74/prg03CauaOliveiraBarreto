@@ -4,9 +4,7 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
-import br.com.ifba.infrastructure.exception.PersistenciaException;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -20,8 +18,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
 
-    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
-    private final UsuarioIDao usuarioDao = new UsuarioDao();
+    private final UsuarioIController controller;
 
     //Modelo da tabela (criado pelo designer) e os usuários que ela mostra agora
     private DefaultTableModel modeloTabela;
@@ -33,7 +30,8 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     /**
      * Creates new form ListagemUsuarioView
      */
-    public ListagemUsuarioView() {
+    public ListagemUsuarioView(UsuarioIController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
         modeloTabela = (DefaultTableModel) tabelaUsuarios.getModel();
         setSize(700, 400);
@@ -120,8 +118,8 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         String termo = txtBusca.getText().trim();
 
         try {
-            carregarTabela(usuarioDao.findByNome(termo));
-        } catch (PersistenciaException e) {
+            carregarTabela(controller.findByNome(termo));
+        } catch (RuntimeException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao consultar usuários", e);
             //A tabela continua como estava, mas o usuário fica sabendo que a consulta falhou
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
@@ -131,9 +129,9 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     //Remove pelo DAO (que busca o registro antes e trata o erro de persistência)
     private void remover(Usuario selecionado) {
         try {
-            usuarioDao.delete(selecionado);
+            controller.delete(selecionado);
             JOptionPane.showMessageDialog(this, "Usuário removido.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-        } catch (PersistenciaException e) {
+        } catch (RuntimeException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao remover usuário", e);
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -157,7 +155,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        CadastroView cadastro = new CadastroView();
+        CadastroView cadastro = new CadastroView(controller);
         //Por padrão a tela de cadastro encerra a aplicação inteira ao fechar;
         //aqui ela só fecha a si mesma
         cadastro.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -175,7 +173,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
 
         if (coluna == COLUNA_EDITAR) {
             //EdicaoUsuarioView é um JFrame (não um JPanel): abre como janela própria
-            EdicaoUsuarioView edicao = new EdicaoUsuarioView(selecionado);
+            EdicaoUsuarioView edicao = new EdicaoUsuarioView(selecionado, controller);
             edicao.addWindowListener(recarregarAoFechar());
             edicao.setVisible(true);
         } else if (coluna == COLUNA_REMOVER) {
@@ -210,7 +208,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ListagemUsuarioView().setVisible(true));
+        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

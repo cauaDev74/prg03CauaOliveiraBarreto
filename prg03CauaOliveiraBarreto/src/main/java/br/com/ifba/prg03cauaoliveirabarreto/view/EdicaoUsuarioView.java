@@ -4,11 +4,8 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
-import br.com.ifba.infrastructure.exception.PersistenciaException;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuario;
 import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 
@@ -20,8 +17,7 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EdicaoUsuarioView.class.getName());
 
-    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
-    private final UsuarioIDao usuarioDao = new UsuarioDao();
+    private final UsuarioIController controller;
 
     //Usuário que está sendo editado
     private Usuario usuario;
@@ -29,16 +25,13 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
     /**
      * Creates new form EdicaoUsuarioView
      */
-    public EdicaoUsuarioView() {
+    public EdicaoUsuarioView(Usuario usuario, UsuarioIController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
         //Margem interna ao redor dos campos
         ((javax.swing.JComponent) getContentPane()).setBorder(BorderFactory.createEmptyBorder(16, 16, 8, 16));
         pack();
         setLocationRelativeTo(null);
-    }
-
-    public EdicaoUsuarioView(Usuario usuario) {
-        this();
         this.usuario = usuario;
         preencherCampos();
     }
@@ -124,27 +117,17 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
         String email = txtEmail.getText().trim();
         String login = txtLogin.getText().trim();
 
-        //Mesmas regras do cadastro, para não gravar dado inválido pela edição
-        if (nome.isEmpty() || cpf.isEmpty() || email.isEmpty() || login.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Preencha todos os campos.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (!ValidarUsuario.cpfValido(cpf)) {
-            JOptionPane.showMessageDialog(this, "CPF inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
         usuario.setNome(nome);
         usuario.setCpf(cpf);
         usuario.setEmail(email);
         usuario.setLogin(login);
 
         try {
-            usuarioDao.update(usuario);
+            controller.update(usuario);
 
             JOptionPane.showMessageDialog(this, "Usuário atualizado.", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
             dispose();
-        } catch (PersistenciaException e) {
+        } catch (IllegalArgumentException | br.com.ifba.infrastructure.exception.PersistenciaException e) {
             logger.log(java.util.logging.Level.SEVERE, "Falha ao atualizar usuário", e);
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
@@ -174,7 +157,7 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new EdicaoUsuarioView().setVisible(true));
+        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
