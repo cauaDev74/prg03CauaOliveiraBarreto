@@ -5,11 +5,8 @@
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
 
-import br.com.ifba.infrastructure.exception.PersistenciaException;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioDao;
-import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
-import br.com.ifba.prg03cauaoliveirabarreto.validar.ValidarUsuario;
 
 import javax.swing.JOptionPane;
 
@@ -21,13 +18,13 @@ public class CadastroView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroView.class.getName());
 
-    //A tela só conhece o contrato do DAO: nada de transação, rollback ou código de banco aqui
-    private final UsuarioIDao usuarioDao = new UsuarioDao();
+    private final UsuarioIController controller;
 
     /**
      * Creates new form CadastroView
      */
-    public CadastroView() {
+    public CadastroView(UsuarioIController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
     }
 
@@ -198,53 +195,26 @@ public class CadastroView extends javax.swing.JFrame {
         String senha = new String(txtSenha.getPassword());
         String senhaConfirmar = new String(txtConfirmaSenha.getPassword());
         
-        //Verifica se todos os campos foram preenchidos
-        if (!ValidarUsuario.camposPreenchidos(name, cpf, email, login, senha, senhaConfirmar)) {
-            JOptionPane.showMessageDialog(null, "Preencha todos os campos.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        //Verifica se a opção foi marcada
         if (!jCheckBox1.isSelected()) {
-            JOptionPane.showMessageDialog(null, "Você precisa concordar com os termos de serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Você precisa concordar com os termos de serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        //Faz a validação do cpf
-        if (!ValidarUsuario.cpfValido(cpf)) {
-            JOptionPane.showMessageDialog(null, "CPF inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
+        if (!senha.equals(senhaConfirmar)) {
+            JOptionPane.showMessageDialog(this, "As senhas não correspondem.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        //Verifica se a senha é forte
-        if (!ValidarUsuario.senhaForte(senha)) {
-            JOptionPane.showMessageDialog(null, "Senha muito fraca (mínimo 6 caracteres).", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        //Faz a conferência das senhas para ver se são iguais
-        if (!ValidarUsuario.senhasConferem(senha, senhaConfirmar)) {
-            JOptionPane.showMessageDialog(null, "As senhas não correspondem.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        //Procura palavras proibidas
-        if (ValidarUsuario.contemPalavraProibida(name) || ValidarUsuario.contemPalavraProibida(senha)) {
-            JOptionPane.showMessageDialog(null, "Dados proibidos.", "Erro", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        //Instância o objeto e atualiza seus dados
         Usuario usuario = new Usuario();
         usuario.setNome(name);
         usuario.setCpf(cpf);
         usuario.setEmail(email);
         usuario.setLogin(login);
         usuario.setSenha(senha);
-
-        //Grava pelo DAO: a tela só monta o objeto e avisa o usuário
         try {
-            usuarioDao.save(usuario);
-            JOptionPane.showMessageDialog(null, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
-        } catch (PersistenciaException e) {
-            logger.log(java.util.logging.Level.SEVERE, "Falha ao cadastrar usuário", e);
-            //Não finge que deu certo: avisa que o cadastro não foi feito
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            controller.save(usuario);
+            JOptionPane.showMessageDialog(this, "Cadastro concluído", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+        } catch (IllegalArgumentException | br.com.ifba.infrastructure.exception.PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnCadastrarActionPerformed
@@ -259,7 +229,7 @@ public class CadastroView extends javax.swing.JFrame {
 
     private void lblLinkLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkLoginMouseClicked
         
-        LoginView login = new LoginView();
+        LoginView login = new LoginView(controller);
         login.setVisible(true);
         
         this.dispose();
@@ -299,7 +269,7 @@ public class CadastroView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CadastroView().setVisible(true));
+        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -1,7 +1,7 @@
 package br.com.ifba.infrastructure.dao;
 
 import br.com.ifba.infrastructure.exception.PersistenciaException;
-import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
+import br.com.ifba.usuario.entity.Usuario;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

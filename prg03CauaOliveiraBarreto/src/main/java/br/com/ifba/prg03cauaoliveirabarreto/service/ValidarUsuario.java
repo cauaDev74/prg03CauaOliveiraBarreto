@@ -1,4 +1,4 @@
-package br.com.ifba.prg03cauaoliveirabarreto.validar;
+package br.com.ifba.prg03cauaoliveirabarreto.service;
 
 public class ValidarUsuario {
 
