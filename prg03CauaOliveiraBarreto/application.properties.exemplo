@@ -1,0 +1,15 @@
+spring.application.name=prg03CauaOliveiraBarreto
+
+# URL DO BANCO DE DADOS (PostgreSQL).
+spring.datasource.url=
+# NOME DO USUARIO DO BANCO DE DADOS.
+spring.datasource.username=
+# SENHA DO USUARIO DO BANCO DE DADOS.
+spring.datasource.password=
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# CONFIGURACOES GERAIS DO HIBERNATE.
+# O schema é criado pelas migrations do Flyway; o Hibernate só valida.
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true

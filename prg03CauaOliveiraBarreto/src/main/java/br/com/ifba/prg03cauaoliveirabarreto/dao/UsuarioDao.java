@@ -7,9 +7,11 @@ import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoExcept
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.function.Supplier;
+import org.springframework.stereotype.Repository;
 
 //save, update, delete, findById e findAll vêm do GenericDao.
 //A única coisa que este DAO diz é qual entidade manipula e o que é próprio dela.
+@Repository
 public class UsuarioDao extends GenericDao<Usuario> implements UsuarioIDao {
 
     public UsuarioDao() {

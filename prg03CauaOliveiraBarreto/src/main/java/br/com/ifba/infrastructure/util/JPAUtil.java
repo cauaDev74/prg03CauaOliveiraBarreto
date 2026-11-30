@@ -13,12 +13,15 @@ public class JPAUtil {
     private static final EntityManagerFactory FACTORY;
 
     //Com hbm2ddl.auto=validate o Hibernate confere o schema assim que a fábrica
-    //nasce, então as migrations precisam ter rodado antes. O Main já chama o
-    //Flyway; aqui garante a ordem mesmo quando uma tela é executada direto
+    //nasce, então as migrations precisam ter rodado antes. A classe de entrada já
+    //chama o Flyway; aqui garante a ordem mesmo quando uma tela é executada direto
     //(o Flyway ignora o que já foi aplicado, então chamar de novo é seguro).
+    //
+    //A conexão e as opções do Hibernate vêm do application.properties; o
+    //persistence.xml ficou só com o provider e as entidades.
     static {
         FlywayUtil.migrar();
-        FACTORY = Persistence.createEntityManagerFactory("prg03PU");
+        FACTORY = Persistence.createEntityManagerFactory("prg03PU", ConfiguracaoBanco.propriedadesJpa());
     }
 
     //Cada chamada devolve um EntityManager novo (o "garçom"), para ser

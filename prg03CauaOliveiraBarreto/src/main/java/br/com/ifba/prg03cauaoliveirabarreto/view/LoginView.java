@@ -8,11 +8,13 @@ import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import javax.swing.JOptionPane;
+import org.springframework.stereotype.Component;
         
 /**
  *
  * @author Admin
  */
+@Component
 public class LoginView extends javax.swing.JFrame {
 
     private final UsuarioIController controller;
@@ -211,7 +213,7 @@ public class LoginView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
+        br.com.ifba.Prg03CauaOliveiraBarretoApplication.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

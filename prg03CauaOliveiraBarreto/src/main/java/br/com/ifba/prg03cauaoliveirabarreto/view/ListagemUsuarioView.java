@@ -9,11 +9,13 @@ import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author Admin
  */
+@Component
 public class ListagemUsuarioView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
@@ -208,7 +210,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
+        br.com.ifba.Prg03CauaOliveiraBarretoApplication.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

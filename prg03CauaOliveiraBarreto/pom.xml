@@ -6,6 +6,13 @@
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <dependencies>
+        <!-- Spring Boot: o starter básico traz o contêiner (IoC/DI) e a busca de componentes.
+             Não é o starter web: a aplicação continua desktop e nenhum servidor sobe. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+            <version>3.2.0</version>
+        </dependency>
         <!-- Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
@@ -57,7 +64,9 @@
     </dependencies>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto</exec.mainClass>
+        <!-- O Spring Boot 3.2 (Spring 6.1) não lê bytecode do Java 26 na busca de componentes
+             ("Unsupported class file major version 70"); o slide também usa Java 21. -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <exec.mainClass>br.com.ifba.Prg03CauaOliveiraBarretoApplication</exec.mainClass>
     </properties>
 </project>

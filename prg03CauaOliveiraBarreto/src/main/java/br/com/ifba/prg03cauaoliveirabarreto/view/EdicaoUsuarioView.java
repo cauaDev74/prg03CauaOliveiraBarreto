@@ -159,7 +159,7 @@ public class EdicaoUsuarioView extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        br.com.ifba.prg03cauaoliveirabarreto.Prg03CauaOliveiraBarreto.main(args);
+        br.com.ifba.Prg03CauaOliveiraBarretoApplication.main(args);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

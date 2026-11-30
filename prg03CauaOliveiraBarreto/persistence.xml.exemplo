@@ -11,17 +11,7 @@
         <class>br.com.ifba.infrastructure.entity.PersistenceEntity</class>
         <class>br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario</class>
 
-        <properties>
-            <!-- Conexão: preencha no persistence.xml REAL (que fica no .gitignore) -->
-            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value=""/>
-            <property name="jakarta.persistence.jdbc.user" value=""/>
-            <property name="jakarta.persistence.jdbc.password" value=""/>
-
-            <!-- Hibernate -->
-            <property name="hibernate.hbm2ddl.auto" value="validate"/>
-            <property name="hibernate.show_sql" value="true"/>
-            <property name="hibernate.format_sql" value="true"/>
-        </properties>
+        <!-- A conexão e as opções do Hibernate saíram daqui: agora ficam no
+             application.properties (veja application.properties.exemplo). -->
     </persistence-unit>
 </persistence>
