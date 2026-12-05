@@ -83,4 +83,28 @@ class FakeUsuarioDao implements UsuarioIDao {
                 .filter(usuario -> usuario.getNome().toLowerCase().contains(termoBusca))
                 .toList();
     }
+
+    /** Task 04: diz se algum usuário tem o login (como o existsByLogin do Spring Data). */
+    @Override
+    public boolean existsByLogin(String login) {
+        return usuarios.stream().anyMatch(usuario -> usuario.getLogin().equals(login));
+    }
+
+    /** Task 04: diz se OUTRO usuário (id diferente) tem o login. */
+    @Override
+    public boolean existsByLoginAndIdNot(String login, Long id) {
+        return usuarios.stream()
+                .anyMatch(usuario -> usuario.getLogin().equals(login) && !usuario.getId().equals(id));
+    }
+
+    /** Task 05: mesma regra do @Query — com telefone, nome contém o trecho, ordenado por nome. */
+    @Override
+    public List<Usuario> buscarContatosComTelefone(String trecho) {
+        String trechoBusca = trecho.toLowerCase();
+        return usuarios.stream()
+                .filter(usuario -> usuario.getTelefone() != null && !usuario.getTelefone().isEmpty())
+                .filter(usuario -> usuario.getNome().toLowerCase().contains(trechoBusca))
+                .sorted(java.util.Comparator.comparing(Usuario::getNome))
+                .toList();
+    }
 }

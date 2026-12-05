@@ -34,24 +34,18 @@ src/main/java/br/com/ifba/
 │   ├── view/                     # Telas Swing (@Component; só conhecem o UsuarioIController)
 │   ├── controller/               # UsuarioIController + UsuarioController (@Controller; só repassa ao Service)
 │   ├── service/                  # UsuarioIService + UsuarioService (@Service; regras de negócio), ValidarUsuario, ControleAcesso
-│   ├── dao/                      # UsuarioIDao + UsuarioDao (@Repository; acesso aos dados)
+│   ├── dao/                      # UsuarioIDao: o contrato pequeno que o Service usa
+│   ├── repository/               # UsuarioRepository (Spring Data JPA: o Spring gera a implementação)
 │   ├── entity/                   # Usuario, Cliente, Admin, Pedido, ItemPedido, StatusPedido, Produto
 │   ├── exception/                # UsuarioNaoEncontradoException
 │   └── interfaces/               # Contratos (ex.: Autenticavel)
 └── infrastructure/               # o que serve a todos os domínios
     ├── entity/PersistenceEntity.java   # @MappedSuperclass com o id (toda entidade herda)
-    ├── dao/GenericIDao.java            # Contrato do CRUD: save, update, delete, findById, findAll
-    ├── dao/GenericDao.java             # Implementação única: EntityManager, transação, rollback e close
-    ├── exception/                      # PersistenciaException (banco) e NegocioException (regra de negócio)
-    └── util/
-        ├── ConfiguracaoBanco.java # Lê a conexão e as opções do Hibernate do application.properties
-        ├── JPAUtil.java    # Cria o EntityManagerFactory uma única vez e entrega EntityManagers
-        └── FlywayUtil.java # Aplica as migrations pendentes antes de a aplicação subir
+    └── exception/                      # PersistenciaException (banco) e NegocioException (regra de negócio)
 
 src/main/resources/
 ├── db/migration/    # Migrations do Flyway (V1__..., V2__...): o histórico do banco
 ├── images/          # Imagens das telas (carregadas via getResource("/images/..."))
-├── META-INF/        # persistence.xml (só provider e entidades do JPA)
 └── application.properties  # conexão com o banco e opções do Hibernate (não versionado)
 
 src/test/java/...    # Testes JUnit, espelhando o pacote de cada classe testada
@@ -59,14 +53,13 @@ src/test/java/...    # Testes JUnit, espelhando o pacote de cada classe testada
 
 ## Configuração do banco de dados
 
-O projeto usa **JPA/Hibernate** com **PostgreSQL**. As credenciais **não são
+O projeto usa **Spring Data JPA** (JPA/Hibernate) com **PostgreSQL**. As credenciais **não são
 versionadas**:
 
-1. Copie `persistence.xml.exemplo` para `src/main/resources/META-INF/persistence.xml` (só provider e entidades)
-2. Copie `application.properties.exemplo` para `src/main/resources/application.properties`
-3. Preencha `spring.datasource.url`, `spring.datasource.username` e `spring.datasource.password` da sua conexão
-4. O `persistence.xml` e o `application.properties` reais já estão no `.gitignore` — só os `.exemplo` vão pro repositório
-5. O schema é criado pelas **migrations** (`db/migration`), aplicadas pelo Flyway ao iniciar a aplicação; o Hibernate só valida (`spring.jpa.hibernate.ddl-auto=validate`). Nunca edite uma migration já aplicada: corrija com uma nova.
+1. Copie `application.properties.exemplo` para `src/main/resources/application.properties`
+2. Preencha `spring.datasource.url`, `spring.datasource.username` e `spring.datasource.password` da sua conexão
+3. O `application.properties` real já está no `.gitignore` — só o `.exemplo` vai pro repositório
+4. O schema é criado pelas **migrations** (`db/migration`), aplicadas pelo Flyway (o Spring Boot roda sozinho) ao iniciar a aplicação; o Hibernate só valida (`spring.jpa.hibernate.ddl-auto=validate`). Nunca edite uma migration já aplicada: corrija com uma nova.
 
 ## Convenção de entrega
 

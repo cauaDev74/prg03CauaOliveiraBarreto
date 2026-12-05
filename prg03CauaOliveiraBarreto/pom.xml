@@ -13,12 +13,13 @@
             <artifactId>spring-boot-starter</artifactId>
             <version>3.2.0</version>
         </dependency>
-        <!-- Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core -->
+        <!-- Spring Data JPA: repositórios prontos e consultas pelo nome do método.
+             Já traz o Hibernate (6.x) compatível com o Spring, por isso o hibernate-core
+             declarado à mão saiu. A versão é explícita porque o projeto não tem parent. -->
         <dependency>
-            <groupId>org.hibernate.orm</groupId>
-            <artifactId>hibernate-core</artifactId>
-            <version>7.4.13.Final</version>
-            <scope>compile</scope>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <version>3.2.0</version>
         </dependency>
             <dependency>
             <groupId>org.postgresql</groupId>

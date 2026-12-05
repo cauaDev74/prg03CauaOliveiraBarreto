@@ -5,3 +5,7 @@
 
 # Build do Maven
 target/
+
+#Outros arquivos de configuração do IDE
+.vscode/
+.idea/

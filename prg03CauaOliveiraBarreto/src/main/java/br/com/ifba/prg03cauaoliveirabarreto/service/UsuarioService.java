@@ -69,13 +69,17 @@ public class UsuarioService implements UsuarioIService {
 
     /** Verifica se o login já está sendo usado por outro usuário. */
     private void validarLoginDisponivel(Usuario usuario) {
-        try {
-            Usuario existente = dao.findByLogin(usuario.getLogin().trim());
-            if (usuario.getId() == null || !usuario.getId().equals(existente.getId())) {
-                throw new NegocioException("Este login já está cadastrado.");
-            }
-        } catch (UsuarioNaoEncontradoException esperado) {
-            // Login disponível.
+        String login = usuario.getLogin().trim();
+
+        //Task 04: pergunta só se existe (exists), em vez de buscar o usuário inteiro.
+        //Cadastro (sem id): qualquer usuário com o login conta.
+        //Edição (com id): só conta se for OUTRO usuário (pode manter o próprio login).
+        boolean emUso = usuario.getId() == null
+                ? dao.existsByLogin(login)
+                : dao.existsByLoginAndIdNot(login, usuario.getId());
+
+        if (emUso) {
+            throw new NegocioException("Este login já está cadastrado.");
         }
     }
 
@@ -100,7 +104,15 @@ public class UsuarioService implements UsuarioIService {
     /** Busca usuários pelo nome informado. */
     @Override
     public List<Usuario> findByNome(String termo) {
-        return dao.findByNome(termo == null ? "" : termo);
+        //tira os espaços das pontas (antes quem fazia isso era o UsuarioDao)
+        return dao.findByNome(termo == null ? "" : termo.trim());
+    }
+
+    /** Task 05: lista de contatos (usuários com telefone), filtrada por parte do nome. */
+    @Override
+    public List<Usuario> listarContatos(String trecho) {
+        //termo nulo vira vazio: devolve todos os que têm telefone
+        return dao.buscarContatosComTelefone(trecho == null ? "" : trecho.trim());
     }
 
     /** Confere as credenciais do usuário e informa se a autenticação foi bem-sucedida. */

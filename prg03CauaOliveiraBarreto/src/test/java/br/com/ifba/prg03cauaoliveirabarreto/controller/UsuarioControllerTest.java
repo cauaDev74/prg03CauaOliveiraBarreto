@@ -58,6 +58,12 @@ class UsuarioControllerTest {
             return List.of();
         }
 
+        //Task 05: o contrato do Service ganhou este método (o Controller não o usa)
+        @Override
+        public List<Usuario> listarContatos(String trecho) {
+            return List.of();
+        }
+
         @Override
         public boolean autenticar(String login, String senha) {
             chamadas.add("autenticar");
