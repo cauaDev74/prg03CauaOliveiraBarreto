@@ -24,6 +24,9 @@ public interface UsuarioIService {
     /** Busca usuários pelo termo informado no nome. */
     List<Usuario> findByNome(String termo);
 
+    /** Lista os usuários com telefone cadastrado cujo nome contém o trecho, ordenados por nome. */
+    List<Usuario> listarContatos(String trecho);
+
     /** Verifica se o login e a senha informados são válidos. */
     boolean autenticar(String login, String senha);
 }
