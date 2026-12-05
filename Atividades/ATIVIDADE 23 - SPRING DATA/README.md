@@ -28,10 +28,173 @@ regras de negócio continuam iguais: **DAO virou Repository, o desenho é o mesm
 ### `git diff --stat`
 
 ```text
-(colar aqui a saída de git diff --stat do commit)
+git diff --stat HEAD~1 HEAD
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+ .gitignore                                         |   4 +
+ .vscode/settings.json                              |   4 +
+ Atividades/ATIVIDADE 23 - SPRING DATA/README.md    | 102 +++++++++++
+ Atividades/ATIVIDADE 23 - SPRING DATA/testes.png   | Bin 0 -> 53593 bytes
+ README.md                                          |  23 +--
+ prg03CauaOliveiraBarreto/.gitignore                |   3 -
+ prg03CauaOliveiraBarreto/persistence.xml.exemplo   |  17 --
+ prg03CauaOliveiraBarreto/pom.xml                   |  11 +-
+ .../ifba/Prg03CauaOliveiraBarretoApplication.java  |   9 +-
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 153 ----------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  19 --
+ .../infrastructure/util/ConfiguracaoBanco.java     |  99 -----------
+ .../com/ifba/infrastructure/util/FlywayUtil.java   |  29 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  32 ----
+ .../Prg03CauaOliveiraBarreto.java                  |  27 ---
+ .../prg03cauaoliveirabarreto/dao/UsuarioDao.java   |  62 -------
+ .../prg03cauaoliveirabarreto/dao/UsuarioIDao.java  |  27 ++-
+ .../repository/UsuarioRepository.java              | 122 +++++++++++++
+ .../service/UsuarioIService.java                   |   3 +
+ .../service/UsuarioService.java                    |  28 ++-
+ .../infrastructure/dao/EntityManagerFalso.java     | 109 ------------
+ .../ifba/infrastructure/dao/GenericDaoTest.java    | 193 ---------------------
+ .../controller/UsuarioControllerTest.java          |   6 +
+ .../dao/UsuarioDaoTest.java                        | 101 -----------
+ .../service/FakeUsuarioDao.java                    |  24 +++
+ .../service/UsuarioServiceConsultasTest.java       | 102 +++++++++++
+:
+
 ```
 
-**Total de linhas removidas:** ___ (última linha do `git diff --stat`, campo "deletions")
+**Total de linhas removidas:** 880 (última linha do `git diff --stat`, campo "deletions")
 
 ## Task 03 — A suíte não muda
 
