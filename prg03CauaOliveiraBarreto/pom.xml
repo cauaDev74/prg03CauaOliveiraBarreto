@@ -5,6 +5,29 @@
     <artifactId>prg03CauaOliveiraBarreto</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.15.0</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint</arg>
+                    </compilerArgs>
+                    <!-- Diz ao compilador (e ao NetBeans) onde está o processador do Lombok;
+                         sem isso o editor não gera os getters e marca erro. -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.48</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
     <dependencies>
         <!-- Spring Boot: o starter básico traz o contêiner (IoC/DI) e a busca de componentes.
              Não é o starter web: a aplicação continua desktop e nenhum servidor sobe. -->
@@ -37,6 +60,14 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
             <version>10.10.0</version>
+        </dependency>
+        <!-- Lombok: gera getters, setters, construtores, toString, equals e o logger
+             durante a compilação. "provided": só o compilador precisa dele, o jar final não. -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.48</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

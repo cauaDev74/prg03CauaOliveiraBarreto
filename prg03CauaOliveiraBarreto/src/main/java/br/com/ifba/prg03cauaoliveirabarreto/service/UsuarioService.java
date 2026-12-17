@@ -1,22 +1,26 @@
 package br.com.ifba.prg03cauaoliveirabarreto.service;
 
 import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.prg03cauaoliveirabarreto.dao.UsuarioIDao;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.exception.UsuarioNaoEncontradoException;
 import java.util.List;
-import java.util.Objects;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /** Regras de negócio de usuário. A infraestrutura é recebida pelo construtor. */
 @Service
+//Lombok gera o construtor com os atributos final (o Spring injeta o DAO por ele)
+@RequiredArgsConstructor
+//Lombok cria o atributo "log" (SLF4J) para registrar as mensagens no lugar do println
+@Slf4j
 public class UsuarioService implements UsuarioIService {
+    //@NonNull: o construtor gerado lança NullPointerException se o DAO vier null
+    @NonNull
     private final UsuarioIDao dao;
-
-    /** Cria o serviço usando o DAO informado. */
-    public UsuarioService(UsuarioIDao dao) {
-        this.dao = Objects.requireNonNull(dao, "DAO é obrigatório");
-    }
 
     /** Valida e salva um novo usuário. */
     @Override
@@ -27,7 +31,19 @@ public class UsuarioService implements UsuarioIService {
         usuario.setCpf(usuario.getCpf().trim());
         usuario.setEmail(usuario.getEmail().trim());
         usuario.setLogin(usuario.getLogin().trim());
-        return dao.save(usuario);
+        //{} em vez de concatenação: o texto só é montado se o nível estiver ligado
+        log.info("Salvando usuário: {}", usuario.getLogin());
+        //registra só se a senha é forte, nunca a senha em si
+        log.debug("senha forte: {}", ValidarUsuario.senhaTemTamanhoMinimo(usuario.getSenha()));
+        try {
+            Usuario salvo = dao.save(usuario);
+            log.info("Usuário cadastrado");
+            return salvo;
+        } catch (PersistenciaException e) {
+            //registra a falha (com a causa) e repassa a exceção para a tela mostrar
+            log.error("falha ao salvar o usuário {}", usuario.getLogin(), e);
+            throw e;
+        }
     }
 
     /** Valida e atualiza os dados de um usuário existente. */
@@ -126,6 +142,8 @@ public class UsuarioService implements UsuarioIService {
             Usuario usuario = dao.findByLogin(login.trim());
             return usuario.autenticar(login.trim(), senha);
         } catch (UsuarioNaoEncontradoException e) {
+            //aviso: alguém tentou entrar com um login que não existe
+            log.warn("login inexistente: {}", login.trim());
             return false;
         }
     }

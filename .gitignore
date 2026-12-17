@@ -9,3 +9,6 @@ target/
 #Outros arquivos de configuração do IDE
 .vscode/
 .idea/
+
+# Arquivos de log gerados pela aplicação (Atividade 24)
+logs/

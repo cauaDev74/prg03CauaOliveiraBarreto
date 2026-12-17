@@ -3,18 +3,18 @@ package br.com.ifba.prg03cauaoliveirabarreto.controller;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.service.UsuarioIService;
 import java.util.List;
-import java.util.Objects;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 
 /** Encaminha as solicitações da View ao Service, sem regras de negócio. */
 @Controller
+//Lombok gera o construtor com os atributos final (o Spring injeta o service por ele)
+@RequiredArgsConstructor
 public class UsuarioController implements UsuarioIController {
+    //@NonNull: o construtor gerado lança NullPointerException se vier null (como o requireNonNull fazia)
+    @NonNull
     private final UsuarioIService service;
-
-    /** Cria o controller usando o serviço informado. */
-    public UsuarioController(UsuarioIService service) {
-        this.service = Objects.requireNonNull(service);
-    }
 
     /** Encaminha o cadastro do usuário ao serviço. */
     @Override
