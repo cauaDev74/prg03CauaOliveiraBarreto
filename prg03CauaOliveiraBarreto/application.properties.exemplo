@@ -11,5 +11,18 @@ spring.datasource.driver-class-name=org.postgresql.Driver
 # CONFIGURACOES GERAIS DO HIBERNATE.
 # O schema é criado pelas migrations do Flyway; o Hibernate só valida.
 spring.jpa.hibernate.ddl-auto=validate
-spring.jpa.show-sql=true
+# show-sql desligado: o SQL do Hibernate era o ruído do console (Atividade 24)
+spring.jpa.show-sql=false
 spring.jpa.properties.hibernate.format_sql=true
+
+# LOG (Atividade 24 - SLF4J/Logback, que já vem no Spring Boot)
+# Grava as mensagens também em arquivo
+logging.file.name=logs/app.log
+# Formato curto: hora, nível, classe e mensagem
+logging.pattern.console=%d{HH:mm:ss} %-5level %logger{0} : %msg%n
+logging.pattern.file=%d{HH:mm:ss} %-5level %logger{0} : %msg%n
+# Bibliotecas (Spring, Hibernate, Flyway) só aparecem se for aviso ou erro
+logging.level.root=WARN
+logging.level.org.hibernate=WARN
+# As classes do projeto mostram tudo, a partir do DEBUG
+logging.level.br.com.ifba=DEBUG
