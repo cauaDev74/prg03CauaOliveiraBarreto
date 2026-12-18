@@ -26,4 +26,7 @@ public interface UsuarioIController {
 
     /** Verifica se o login e a senha informados são válidos. */
     boolean autenticar(String login, String senha);
+
+    /** Busca o usuário pelo login (usado para abrir a sessão depois do login). */
+    Usuario findByLogin(String login);
 }

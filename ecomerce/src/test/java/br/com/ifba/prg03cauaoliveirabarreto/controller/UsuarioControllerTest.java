@@ -69,6 +69,12 @@ class UsuarioControllerTest {
             chamadas.add("autenticar");
             return true;
         }
+
+        //Módulo 1: o contrato ganhou findByLogin (a sessão usa depois do login)
+        @Override
+        public Usuario findByLogin(String login) {
+            return null;
+        }
     }
 
     @Test

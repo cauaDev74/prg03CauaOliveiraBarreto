@@ -7,6 +7,8 @@ import br.com.ifba.infrastructure.entity.PersistenceEntity;
 import br.com.ifba.prg03cauaoliveirabarreto.interfaces.Autenticavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -52,6 +54,17 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
     @Column(length = 20)
     private String telefone;
 
+    //Endereço de entrega (espelha a V4, aceita NULL: o admin não precisa de endereço)
+    @Getter @Setter
+    @Column(length = 255)
+    private String endereco;
+
+    //Perfil de acesso (espelha a V4). Todo usuário novo nasce cliente.
+    @Getter @Setter
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private Perfil perfil = Perfil.CLIENTE;
+
     //Atributos de login
     //login é único: é o que identifica o usuário
     @Getter @Setter
@@ -80,9 +93,9 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
         return this.login.equals(login) && this.senha.equals(senha);
     }
 
-    //Método pensado pra ser sobrescrito pelas subclasses (Cliente, Admin).
-    //Por padrão, um usuário genérico não tem permissão de administrador.
+    //Quem vem do banco é sempre Usuario (Admin/Cliente não são entidades), então o perfil decide.
+    //Admin sobrescreve e continua sempre true.
     public boolean isAdministrador() {
-        return false;
+        return perfil == Perfil.ADMIN;
     }
 }

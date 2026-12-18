@@ -29,4 +29,7 @@ public interface UsuarioIService {
 
     /** Verifica se o login e a senha informados são válidos. */
     boolean autenticar(String login, String senha);
+
+    /** Busca o usuário pelo login (lança UsuarioNaoEncontradoException se não existir). */
+    Usuario findByLogin(String login);
 }
