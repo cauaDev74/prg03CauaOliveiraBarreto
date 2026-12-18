@@ -65,7 +65,7 @@ versionadas**:
 
 1. Branch `feature/atividade-XX-nome-da-atividade` a partir da `main`
 2. Implementação + testes
-3. Print da suíte completa passando, salvo em `ATIVIDADE XX - NOME/`
+3. Print da suíte completa passando, salvo em `Atividade XX - NOME/`
 4. Pull Request para `main`, com descrição do que foi feito e por quê
 5. Revisão do diff → merge → delete da branch
 

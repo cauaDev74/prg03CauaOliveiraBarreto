@@ -2,13 +2,13 @@
 
 # Credenciais do banco: nunca versionar (o versionado são os arquivos .exemplo)
 /prg03CauaOliveiraBarreto/src/main/resources/application.properties
-
+/ecomerce/src/main/resources/application.properties
 # Build do Maven
 target/
 
 #Outros arquivos de configuração do IDE
 .vscode/
 .idea/
-
+.claude/
 # Arquivos de log gerados pela aplicação (Atividade 24)
 logs/

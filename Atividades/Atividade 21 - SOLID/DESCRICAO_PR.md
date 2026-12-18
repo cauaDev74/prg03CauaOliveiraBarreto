@@ -1,6 +1,6 @@
 # PR — Atividade 21: SOLID e Clean Code
 
-A auditoria completa (princípios encontrados, violações, nomes e comentários) está em [`SOLID.md`](../../SOLID.md), na raiz do repositório (cópia nesta pasta).
+A auditoria completa (princípios encontrados, violações, nomes e comentários) está em [`SOLID.md`](../../docs/SOLID.md), na pasta `docs/` do repositório (cópia nesta pasta).
 
 ## Reorganização dos pacotes
 Todo o domínio passou a viver em `br.com.ifba.prg03cauaoliveirabarreto` (view, controller, service, dao, entity, exception, interfaces). Só `br.com.ifba.infrastructure` fica de fora. Os pacotes duplicados `usuario`, `pedido` e `produto` foram removidos (as classes eram cópias das que já existiam no pacote do domínio). O `persistence.xml.exemplo` aponta para `br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario`.
