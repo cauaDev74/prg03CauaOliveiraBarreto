@@ -134,7 +134,7 @@ public class FormularioProduto extends javax.swing.JPanel {
         try {
             if (produto == null) {
                 controller.save(new Produto(txtNome.getText(), txtDescricao.getText().trim(), preco,
-                        txtCategoria.getText(), (Integer) spnEstoque.getValue()));
+                        txtCategoria.getText(), Formato.inteiro(spnEstoque)));
             } else {
                 //edita uma cópia: se a validação falhar, o produto da tabela não fica alterado
                 Produto copia = new Produto(txtNome.getText(), txtDescricao.getText().trim(), preco,

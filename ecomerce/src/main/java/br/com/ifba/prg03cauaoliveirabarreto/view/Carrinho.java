@@ -132,7 +132,7 @@ public class Carrinho extends javax.swing.JPanel {
             return;
         }
         try {
-            carrinho.alterarQuantidade(item.getProduto().getId(), (Integer) spnQuantidade.getValue());
+            carrinho.alterarQuantidade(item.getProduto().getId(), Formato.inteiro(spnQuantidade));
         } catch (NegocioException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
         }

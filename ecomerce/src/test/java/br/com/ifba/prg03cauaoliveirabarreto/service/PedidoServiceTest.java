@@ -4,6 +4,7 @@ import br.com.ifba.infrastructure.exception.NegocioException;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedido;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Produto;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.StatusPedido;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.repository.PedidoRepository;
 import br.com.ifba.prg03cauaoliveirabarreto.repository.ProdutoRepository;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -60,6 +62,57 @@ class PedidoServiceTest {
 
         assertTrue(e.getMessage().contains("Estoque insuficiente"));
         verify(pedidoRepository, never()).save(any());
+    }
+
+    //Monta um pedido de 2 unidades do produto e o deixa "gravado" no repositório simulado
+    private Pedido pedidoGravado(StatusPedido status) {
+        Pedido pedido = new Pedido(usuario, "Rua A, 10");
+        pedido.adicionarItem(new ItemPedido(produto, 2));
+        pedido.setStatus(status);
+        when(pedidoRepository.findWithItensById(7L)).thenReturn(Optional.of(pedido));
+        return pedido;
+    }
+
+    @Test
+    void alterarStatus_deveMudarOStatus_semMexerNoEstoque() {
+        Pedido pedido = pedidoGravado(StatusPedido.ABERTO);
+
+        service.alterarStatus(7L, StatusPedido.PAGO);
+
+        assertEquals(StatusPedido.PAGO, pedido.getStatus());
+        verify(produtoRepository, never()).devolverEstoque(any(), anyInt());
+    }
+
+    @Test
+    void alterarStatus_cancelar_deveDevolverOEstoqueDosItens() {
+        Pedido pedido = pedidoGravado(StatusPedido.PAGO);
+
+        service.alterarStatus(7L, StatusPedido.CANCELADO);
+
+        assertEquals(StatusPedido.CANCELADO, pedido.getStatus());
+        verify(produtoRepository).devolverEstoque(1L, 2);
+    }
+
+    @Test
+    void alterarStatus_deveRecusar_pedidoJaCanceladoOuEntregue() {
+        pedidoGravado(StatusPedido.CANCELADO);
+        //cancelar de novo devolveria o estoque em dobro
+        assertThrows(NegocioException.class, () -> service.alterarStatus(7L, StatusPedido.CANCELADO));
+        pedidoGravado(StatusPedido.ENTREGUE);
+        assertThrows(NegocioException.class, () -> service.alterarStatus(7L, StatusPedido.ABERTO));
+        verify(produtoRepository, never()).devolverEstoque(any(), anyInt());
+    }
+
+    @Test
+    void alterarStatus_deveRecusar_pedidoInexistente() {
+        when(pedidoRepository.findWithItensById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(NegocioException.class, () -> service.alterarStatus(99L, StatusPedido.PAGO));
+    }
+
+    @Test
+    void listarDoUsuario_deveExigirUsuarioLogado() {
+        assertThrows(NegocioException.class, () -> service.listarDoUsuario(null));
     }
 
     @Test

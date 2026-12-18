@@ -158,7 +158,7 @@ public class CatalogoProduto extends javax.swing.JPanel {
             return;
         }
         try {
-            sessao.getCarrinho().adicionar(produto, (Integer) spnQuantidade.getValue());
+            sessao.getCarrinho().adicionar(produto, Formato.inteiro(spnQuantidade));
         } catch (NegocioException | PersistenciaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
             return;

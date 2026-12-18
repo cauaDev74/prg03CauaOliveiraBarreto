@@ -13,6 +13,24 @@ final class Formato {
     private Formato() {
     }
 
+    private static final java.time.format.DateTimeFormatter DATA_HORA =
+            java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+    static String dataHora(java.time.LocalDateTime data) {
+        return DATA_HORA.format(data);
+    }
+
+    //Lê o valor de um spinner já confirmando o que foi digitado: sem isso, clicar no botão com o
+    //cursor ainda no campo devolve o valor antigo (o spinner só confirma ao perder o foco)
+    static int inteiro(javax.swing.JSpinner spinner) {
+        try {
+            spinner.commitEdit();
+        } catch (java.text.ParseException e) {
+            //texto inválido (ex.: letras): mantém o último valor válido do spinner
+        }
+        return (Integer) spinner.getValue();
+    }
+
     static String moeda(BigDecimal valor) {
         return MOEDA.format(valor);
     }

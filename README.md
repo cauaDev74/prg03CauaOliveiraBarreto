@@ -27,15 +27,19 @@ polimorfismo — conforme a disciplina avança.
 
 ## Estrutura
 
+O projeto oficial é o `ecomerce/` (interface **Swing**); o `prg03CauaOliveiraBarreto/` está congelado.
+Fluxo do `ecomerce`: login → Home (menu por perfil) → catálogo → carrinho → checkout → pedidos
+(cliente acompanha o status; admin gerencia produtos, estoque e pedidos).
+
 ```
-src/main/java/br/com/ifba/
+ecomerce/src/main/java/br/com/ifba/
 ├── Prg03CauaOliveiraBarretoApplication.java  # classe de entrada (@SpringBootApplication): o Spring monta a pilha
 ├── prg03cauaoliveirabarreto/     # o domínio: uma camada por pacote, classe e interface juntas
-│   ├── view/                     # Telas Swing (@Component; só conhecem o UsuarioIController)
-│   ├── controller/               # UsuarioIController + UsuarioController (@Controller; só repassa ao Service)
-│   ├── service/                  # UsuarioIService + UsuarioService (@Service; regras de negócio), ValidarUsuario, ControleAcesso
+│   ├── view/                     # Telas Swing: Login, Cadastro, Home (troca o painel central), catálogo, carrinho, checkout, pedidos, gestão de produtos/estoque/pedidos
+│   ├── controller/               # Usuario, Produto e Pedido (@Controller; só repassa ao Service)
+│   ├── service/                  # Usuario, Produto e Pedido (@Service; regras de negócio), CarrinhoCompras, SessaoUsuario, ValidarUsuario, ControleAcesso
 │   ├── dao/                      # UsuarioIDao: o contrato pequeno que o Service usa
-│   ├── repository/               # UsuarioRepository (Spring Data JPA: o Spring gera a implementação)
+│   ├── repository/               # Usuario, Produto e Pedido (Spring Data JPA: o Spring gera a implementação)
 │   ├── entity/                   # Usuario, Cliente, Admin, Pedido, ItemPedido, StatusPedido, Produto
 │   ├── exception/                # UsuarioNaoEncontradoException
 │   └── interfaces/               # Contratos (ex.: Autenticavel)
@@ -43,12 +47,13 @@ src/main/java/br/com/ifba/
     ├── entity/PersistenceEntity.java   # @MappedSuperclass com o id (toda entidade herda)
     └── exception/                      # PersistenciaException (banco) e NegocioException (regra de negócio)
 
-src/main/resources/
-├── db/migration/    # Migrations do Flyway (V1__..., V2__...): o histórico do banco
+ecomerce/src/main/resources/
+├── db/migration/    # Migrations do Flyway: V1-V3 usuários, V4 perfil/endereço/admin, V5 produtos, V6 pedidos e itens
 ├── images/          # Imagens das telas (carregadas via getResource("/images/..."))
 └── application.properties  # conexão com o banco e opções do Hibernate (não versionado)
 
-src/test/java/...    # Testes JUnit, espelhando o pacote de cada classe testada
+ecomerce/src/test/java/...    # Testes JUnit, espelhando o pacote de cada classe testada
+                              # (estoque e status de pedido, total do pedido, carrinho, hash de senha)
 ```
 
 ## Configuração do banco de dados
