@@ -8,7 +8,9 @@ package br.com.ifba.prg03cauaoliveirabarreto.view;
 import br.com.ifba.infrastructure.exception.NegocioException;
 import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Perfil;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
 
 import javax.swing.JOptionPane;
 import org.springframework.stereotype.Component;
@@ -23,12 +25,15 @@ public class CadastroView extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroView.class.getName());
 
     private final UsuarioIController controller;
+    //repassada à LoginView quando o usuário volta para o login
+    private final SessaoUsuario sessao;
 
     /**
      * Creates new form CadastroView
      */
-    public CadastroView(UsuarioIController controller) {
+    public CadastroView(UsuarioIController controller, SessaoUsuario sessao) {
         this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
     }
 
@@ -57,6 +62,8 @@ public class CadastroView extends javax.swing.JFrame {
         txtCpf = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         txtLogin = new javax.swing.JTextField();
+        txtEndereco = new javax.swing.JTextField();
+        lblEndereco = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -91,6 +98,8 @@ public class CadastroView extends javax.swing.JFrame {
 
         jLabel6.setText("Confirmar senha:");
 
+        lblEndereco.setText("Endereço:");
+
         jLabel5.setText("CPF:");
 
         txtCpf.addActionListener(this::txtCpfActionPerformed);
@@ -112,6 +121,10 @@ public class CadastroView extends javax.swing.JFrame {
                                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(23, 23, 23)
                                 .addComponent(txtConfirmaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(23, 23, 23)
+                                .addComponent(txtEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
@@ -179,6 +192,10 @@ public class CadastroView extends javax.swing.JFrame {
                     .addComponent(txtConfirmaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6))
                 .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEndereco))
+                .addGap(18, 18, 18)
                 .addComponent(chkAceitoTermos)
                 .addGap(18, 18, 18)
                 .addComponent(btnCadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -195,6 +212,11 @@ public class CadastroView extends javax.swing.JFrame {
             return;
         }
         if (salvarComFeedback(montarUsuario())) {
+            //sem ninguém logado a tela veio do login: volta para ele.
+            //com admin logado veio da listagem: só fecha (a listagem recarrega sozinha)
+            if (!sessao.estaLogado()) {
+                new LoginView(controller, sessao).setVisible(true);
+            }
             dispose();
         }
     }//GEN-LAST:event_btnCadastrarActionPerformed
@@ -210,6 +232,11 @@ public class CadastroView extends javax.swing.JFrame {
             mostrarErro("As senhas não correspondem.");
             return false;
         }
+        //cliente precisa de endereço: é para onde o pedido será entregue
+        if (txtEndereco.getText().isBlank()) {
+            mostrarErro("Informe o endereço de entrega.");
+            return false;
+        }
         return true;
     }
 
@@ -220,6 +247,9 @@ public class CadastroView extends javax.swing.JFrame {
         usuario.setEmail(txtEmail.getText());
         usuario.setLogin(txtLogin.getText());
         usuario.setSenha(lerSenha());
+        //o cadastro público cria sempre um cliente; admin só nasce por migration
+        usuario.setPerfil(Perfil.CLIENTE);
+        usuario.setEndereco(txtEndereco.getText().trim());
         return usuario;
     }
 
@@ -257,7 +287,7 @@ public class CadastroView extends javax.swing.JFrame {
 
     private void lblLinkLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkLoginMouseClicked
         
-        LoginView login = new LoginView(controller);
+        LoginView login = new LoginView(controller, sessao);
         login.setVisible(true);
         
         this.dispose();
@@ -311,8 +341,10 @@ public class CadastroView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel lblLinkLogin;
+    private javax.swing.JLabel lblEndereco;
     private javax.swing.JPasswordField txtConfirmaSenha;
     private javax.swing.JTextField txtCpf;
+    private javax.swing.JTextField txtEndereco;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtLogin;
     private javax.swing.JTextField txtNome;

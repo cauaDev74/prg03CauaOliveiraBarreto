@@ -9,6 +9,7 @@ import java.util.List;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /** Regras de negócio de usuário. A infraestrutura é recebida pelo construtor. */
@@ -22,6 +23,9 @@ public class UsuarioService implements UsuarioIService {
     @NonNull
     private final UsuarioIDao dao;
 
+    //BCrypt: guarda só o hash da senha (static: fica fora do construtor gerado pelo Lombok)
+    private static final BCryptPasswordEncoder ENCODER = new BCryptPasswordEncoder();
+
     /** Valida e salva um novo usuário. */
     @Override
     public Usuario save(Usuario usuario) {
@@ -31,10 +35,10 @@ public class UsuarioService implements UsuarioIService {
         usuario.setCpf(usuario.getCpf().trim());
         usuario.setEmail(usuario.getEmail().trim());
         usuario.setLogin(usuario.getLogin().trim());
+        //a senha vai para o banco já em hash (tamanho e palavras proibidas foram checados em validarDados)
+        usuario.setSenha(ENCODER.encode(usuario.getSenha()));
         //{} em vez de concatenação: o texto só é montado se o nível estiver ligado
         log.info("Salvando usuário: {}", usuario.getLogin());
-        //registra só se a senha é forte, nunca a senha em si
-        log.debug("senha forte: {}", ValidarUsuario.senhaTemTamanhoMinimo(usuario.getSenha()));
         try {
             Usuario salvo = dao.save(usuario);
             log.info("Usuário cadastrado");
@@ -140,11 +144,18 @@ public class UsuarioService implements UsuarioIService {
 
         try {
             Usuario usuario = dao.findByLogin(login.trim());
-            return usuario.autenticar(login.trim(), senha);
+            //matches compara a senha digitada com o hash guardado
+            return ENCODER.matches(senha, usuario.getSenha());
         } catch (UsuarioNaoEncontradoException e) {
             //aviso: alguém tentou entrar com um login que não existe
             log.warn("login inexistente: {}", login.trim());
             return false;
         }
+    }
+
+    /** Busca o usuário pelo login (a tela usa depois de autenticar, para abrir a sessão). */
+    @Override
+    public Usuario findByLogin(String login) {
+        return dao.findByLogin(login.trim());
     }
 }

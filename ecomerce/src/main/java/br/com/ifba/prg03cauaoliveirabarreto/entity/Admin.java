@@ -10,6 +10,7 @@ public class Admin extends Usuario {
     public Admin(String nome, String cpf, String email, String login, String senha, int nivelAcesso) {
         super(nome, cpf, login, email, senha);
         this.nivelAcesso = nivelAcesso;
+        setPerfil(Perfil.ADMIN);
     }
 
     //Getter e Setter

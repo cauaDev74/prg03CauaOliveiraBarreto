@@ -57,4 +57,10 @@ public class UsuarioController implements UsuarioIController {
     public boolean autenticar(String login, String senha) {
         return service.autenticar(login, senha);
     }
+
+    /** Encaminha a busca por login ao serviço. */
+    @Override
+    public Usuario findByLogin(String login) {
+        return service.findByLogin(login);
+    }
 }

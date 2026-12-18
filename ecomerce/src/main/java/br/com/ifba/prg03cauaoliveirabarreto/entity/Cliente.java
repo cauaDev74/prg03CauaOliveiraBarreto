@@ -7,22 +7,20 @@ package br.com.ifba.prg03cauaoliveirabarreto.entity;
 //específico de quem compra na loja.
 public class Cliente extends Usuario {
 
-    //Atributo específico do Cliente
-    private String enderecoEntrega;
-
     //Construtor: preenche os dados herdados de Usuario através do método super()
     public Cliente(String nome, String cpf, String email, String login, String senha, String enderecoEntrega) {
         super(nome, cpf, login, email, senha);
-        this.enderecoEntrega = enderecoEntrega;
+        //o endereço agora mora em Usuario (coluna endereco); aqui só mantemos os nomes antigos
+        setEndereco(enderecoEntrega);
     }
 
     //Getter e Setter
     public String getEnderecoEntrega() {
-        return enderecoEntrega;
+        return getEndereco();
     }
 
     public void setEnderecoEntrega(String enderecoEntrega) {
-        this.enderecoEntrega = enderecoEntrega;
+        setEndereco(enderecoEntrega);
     }
 
     //Cliente não sobrescreve isAdministrador(): usa o "false" padrão herdado de Usuario

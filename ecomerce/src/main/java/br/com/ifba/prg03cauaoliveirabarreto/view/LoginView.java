@@ -8,6 +8,7 @@ import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import javax.swing.JOptionPane;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
 import org.springframework.stereotype.Component;
         
 /**
@@ -18,14 +19,16 @@ import org.springframework.stereotype.Component;
 public class LoginView extends javax.swing.JFrame {
 
     private final UsuarioIController controller;
+    private final SessaoUsuario sessao;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginView.class.getName());
 
     /**
      * Creates new form LoginView
      */
-    public LoginView(UsuarioIController controller) {
+    public LoginView(UsuarioIController controller, SessaoUsuario sessao) {
         this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
     }
 
@@ -163,7 +166,7 @@ public class LoginView extends javax.swing.JFrame {
                     "Sucesso",
                     JOptionPane.INFORMATION_MESSAGE
             );
-            new ListagemUsuarioView(controller).setVisible(true);
+            abrirHome(loginDigitado.trim());
             dispose();
         } else {
             lblStatusAcesso.setText("Status: Negado");
@@ -176,6 +179,17 @@ public class LoginView extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnLoginActionPerformed
 
+    //Abre a janela principal: guarda o usuário na sessão e coloca a Home (JPanel) dentro de um JFrame
+    private void abrirHome(String login) {
+        sessao.entrar(controller.findByLogin(login));
+        javax.swing.JFrame janela = new javax.swing.JFrame("Carvia - Home");
+        janela.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        janela.setContentPane(new Home(controller, sessao));
+        janela.setSize(800, 500);
+        janela.setLocationRelativeTo(null);
+        janela.setVisible(true);
+    }
+
     private void txtLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtLoginActionPerformed
@@ -185,7 +199,7 @@ public class LoginView extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSenhaActionPerformed
 
     private void lblLinkCadastroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkCadastroMouseClicked
-        CadastroView cadastro = new CadastroView(controller);
+        CadastroView cadastro = new CadastroView(controller, sessao);
         cadastro.setVisible(true);
         
         this.dispose();

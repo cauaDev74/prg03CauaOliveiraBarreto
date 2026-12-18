@@ -53,6 +53,11 @@
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
+		<!-- BCrypt para o hash da senha (só o módulo crypto, sem o Spring Security inteiro) -->
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-crypto</artifactId>
+		</dependency>
 		<!-- Lombok: getters, setters e logger gerados na compilação -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>

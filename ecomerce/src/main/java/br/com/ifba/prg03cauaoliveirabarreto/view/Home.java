@@ -4,17 +4,42 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
 /**
+ * Tela principal depois do login. É um JPanel que fica dentro do JFrame criado pelo LoginView.
+ * O menu muda conforme o perfil: pnlMenuAdmin para admin, pnlMenuCliente para cliente.
  *
  * @author Admin
  */
 public class Home extends javax.swing.JPanel {
 
+    private final UsuarioIController controller;
+    private final SessaoUsuario sessao;
+
     /**
      * Creates new form Home
      */
-    public Home() {
+    public Home(UsuarioIController controller, SessaoUsuario sessao) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
+        configurarPorPerfil();
+    }
+
+    //Ajustes que o editor visual não faz: saudação, margens e qual menu aparece
+    private void configurarPorPerfil() {
+        Usuario usuario = sessao.getUsuarioLogado();
+        lblUsuario.setText("Olá, " + usuario.getNome() + " (" + usuario.getPerfil() + ")");
+        pnlTopo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        pnlMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        //só um dos dois menus fica visível (o FlowLayout ignora o que está oculto)
+        pnlMenuAdmin.setVisible(sessao.isAdmin());
+        pnlMenuCliente.setVisible(!sessao.isAdmin());
     }
 
     /**
@@ -26,19 +51,114 @@ public class Home extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlTopo = new javax.swing.JPanel();
+        lblUsuario = new javax.swing.JLabel();
+        btnSair = new javax.swing.JButton();
+        pnlMenu = new javax.swing.JPanel();
+        pnlMenuAdmin = new javax.swing.JPanel();
+        btnUsuarios = new javax.swing.JButton();
+        btnProdutos = new javax.swing.JButton();
+        btnPedidos = new javax.swing.JButton();
+        pnlMenuCliente = new javax.swing.JPanel();
+        btnCatalogo = new javax.swing.JButton();
+        btnCarrinho = new javax.swing.JButton();
+        btnMeusPedidos = new javax.swing.JButton();
+        pnlCentral = new javax.swing.JPanel();
+        lblBemVindo = new javax.swing.JLabel();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlTopo.setLayout(new java.awt.BorderLayout());
+
+        lblUsuario.setText("Olá");
+        pnlTopo.add(lblUsuario, java.awt.BorderLayout.LINE_START);
+
+        btnSair.setText("Sair");
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        pnlTopo.add(btnSair, java.awt.BorderLayout.LINE_END);
+
+        add(pnlTopo, java.awt.BorderLayout.PAGE_START);
+
+        pnlMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        pnlMenuAdmin.setLayout(new java.awt.GridLayout(3, 1, 0, 6));
+
+        btnUsuarios.setText("Usuários");
+        btnUsuarios.addActionListener(this::btnUsuariosActionPerformed);
+        pnlMenuAdmin.add(btnUsuarios);
+
+        btnProdutos.setText("Produtos (em breve)");
+        btnProdutos.setEnabled(false);
+        pnlMenuAdmin.add(btnProdutos);
+
+        btnPedidos.setText("Pedidos (em breve)");
+        btnPedidos.setEnabled(false);
+        pnlMenuAdmin.add(btnPedidos);
+
+        pnlMenu.add(pnlMenuAdmin);
+
+        pnlMenuCliente.setLayout(new java.awt.GridLayout(3, 1, 0, 6));
+
+        btnCatalogo.setText("Catálogo (em breve)");
+        btnCatalogo.setEnabled(false);
+        pnlMenuCliente.add(btnCatalogo);
+
+        btnCarrinho.setText("Carrinho (em breve)");
+        btnCarrinho.setEnabled(false);
+        pnlMenuCliente.add(btnCarrinho);
+
+        btnMeusPedidos.setText("Meus pedidos (em breve)");
+        btnMeusPedidos.setEnabled(false);
+        pnlMenuCliente.add(btnMeusPedidos);
+
+        pnlMenu.add(pnlMenuCliente);
+
+        add(pnlMenu, java.awt.BorderLayout.LINE_START);
+
+        pnlCentral.setLayout(new java.awt.BorderLayout());
+
+        lblBemVindo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblBemVindo.setText("Bem-vindo à Carvia!");
+        pnlCentral.add(lblBemVindo, java.awt.BorderLayout.CENTER);
+
+        add(pnlCentral, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    //Logout: esquece o usuário, fecha a janela principal e volta para o login
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        sessao.sair();
+        SwingUtilities.getWindowAncestor(this).dispose();
+        new LoginView(controller, sessao).setVisible(true);
+    }//GEN-LAST:event_btnSairActionPerformed
+
+    //Segunda barreira (a primeira é o menu): confere o perfil antes de abrir a tela de admin
+    private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
+        if (!sessao.isAdmin()) {
+            JOptionPane.showMessageDialog(this, "Acesso restrito a administradores.", "Acesso negado",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        ListagemUsuarioView listagem = new ListagemUsuarioView(controller, sessao);
+        //fecha só a listagem, sem encerrar o programa
+        listagem.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        listagem.setVisible(true);
+    }//GEN-LAST:event_btnUsuariosActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCarrinho;
+    private javax.swing.JButton btnCatalogo;
+    private javax.swing.JButton btnMeusPedidos;
+    private javax.swing.JButton btnPedidos;
+    private javax.swing.JButton btnProdutos;
+    private javax.swing.JButton btnSair;
+    private javax.swing.JButton btnUsuarios;
+    private javax.swing.JLabel lblBemVindo;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JPanel pnlCentral;
+    private javax.swing.JPanel pnlMenu;
+    private javax.swing.JPanel pnlMenuAdmin;
+    private javax.swing.JPanel pnlMenuCliente;
+    private javax.swing.JPanel pnlTopo;
     // End of variables declaration//GEN-END:variables
 }
