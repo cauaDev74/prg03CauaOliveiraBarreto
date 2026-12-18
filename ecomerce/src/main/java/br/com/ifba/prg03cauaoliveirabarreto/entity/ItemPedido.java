@@ -1,35 +1,55 @@
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
-public class ItemPedido {
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+//Item de um pedido (tabela "itens_pedido", migration V6).
+//Também é usado fora do banco: o carrinho em memória guarda ItemPedido sem pedido.
+@Entity
+@Table(name = "itens_pedido")
+@NoArgsConstructor
+public class ItemPedido extends PersistenceEntity {
+
+    @Getter
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
+    @JoinColumn(name = "produto_id", nullable = false)
     private Produto produto;
+
+    @Getter
+    @Setter
+    @Column(nullable = false)
     private int quantidade;
-    private double precoUnitario;
+
+    //Preço guardado no item: se o produto mudar de preço depois, o pedido antigo não muda
+    @Getter
+    @Column(name = "preco_unitario", nullable = false, precision = 10, scale = 2)
+    private BigDecimal precoUnitario;
+
+    //Lado "dono" da ligação com o pedido (preenchido por Pedido.adicionarItem)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "pedido_id", nullable = false)
+    private Pedido pedido;
 
     public ItemPedido(Produto produto, int quantidade) {
         this.produto = produto;
         this.quantidade = quantidade;
-        this.precoUnitario = produto.getValorUnitario();
+        this.precoUnitario = produto.getPreco();
     }
 
-    public Produto getProduto() {
-        return produto;
+    void setPedido(Pedido pedido) {
+        this.pedido = pedido;
     }
 
-    public void setProduto(Produto produto) {
-        this.produto = produto;
-        this.precoUnitario = produto.getValorUnitario();
-    }
-
-    public int getQuantidade() {
-        return quantidade;
-    }
-
-    public double getPrecoUnitario() {
-        return precoUnitario;
-    }
-
-    public double getSubtotal() {
-        return quantidade * precoUnitario;
+    public BigDecimal getSubtotal() {
+        return precoUnitario.multiply(BigDecimal.valueOf(quantidade));
     }
 }

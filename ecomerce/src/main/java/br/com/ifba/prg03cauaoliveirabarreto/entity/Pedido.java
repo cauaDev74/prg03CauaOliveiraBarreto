@@ -1,44 +1,59 @@
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-public class Pedido {
+//Pedido do cliente (tabela "pedidos", migration V6).
+@Entity
+@Table(name = "pedidos")
+@NoArgsConstructor
+public class Pedido extends PersistenceEntity {
 
-    private Long id;
-    private String data;
+    @Getter
+    @Column(name = "data_pedido", nullable = false)
+    private LocalDateTime data;
+
+    @Getter
+    @Setter
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
     private StatusPedido status;
+
+    @Getter
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
-    private final List<ItemPedido> itens;
 
-    public Pedido(Usuario usuario) {
+    //Endereço confirmado na hora de finalizar (pode ser diferente do cadastro)
+    @Getter
+    @Column(name = "endereco_entrega", nullable = false, length = 255)
+    private String enderecoEntrega;
+
+    //cascade ALL: gravar o pedido grava os itens junto
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ItemPedido> itens = new ArrayList<>();
+
+    public Pedido(Usuario usuario, String enderecoEntrega) {
         this.usuario = usuario;
+        this.enderecoEntrega = enderecoEntrega;
         this.status = StatusPedido.ABERTO;
-        this.itens = new ArrayList<>();
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getData() {
-        return data;
-    }
-
-    public void setData(String data) {
-        this.data = data;
-    }
-
-    public StatusPedido getStatus() {
-        return status;
-    }
-
-    public void setStatus(StatusPedido status) {
-        this.status = status;
-    }
-
-    public Usuario getUsuario() {
-        return usuario;
+        this.data = LocalDateTime.now();
     }
 
     //Adiciona um item à lista sem expor a lista original para fora da classe
@@ -46,6 +61,7 @@ public class Pedido {
         if (item == null) {
             throw new IllegalArgumentException("O item não pode ser nulo.");
         }
+        item.setPedido(this);
         this.itens.add(item);
     }
 
@@ -55,11 +71,7 @@ public class Pedido {
         return new ArrayList<>(itens);
     }
 
-    public double getValorTotal() {
-        double total = 0;
-        for (ItemPedido item : itens) {
-            total += item.getSubtotal();
-        }
-        return total;
+    public BigDecimal getValorTotal() {
+        return itens.stream().map(ItemPedido::getSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

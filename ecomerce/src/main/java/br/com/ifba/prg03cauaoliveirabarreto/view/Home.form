@@ -78,9 +78,11 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnProdutos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Produtos (em breve)"/>
-                <Property name="enabled" type="boolean" value="false"/>
+                <Property name="text" type="java.lang.String" value="Produtos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProdutosActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnPedidos">
               <Properties>
@@ -100,15 +102,19 @@
           <SubComponents>
             <Component class="javax.swing.JButton" name="btnCatalogo">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Catálogo (em breve)"/>
-                <Property name="enabled" type="boolean" value="false"/>
+                <Property name="text" type="java.lang.String" value="Catálogo"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCatalogoActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnCarrinho">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Carrinho (em breve)"/>
-                <Property name="enabled" type="boolean" value="false"/>
+                <Property name="text" type="java.lang.String" value="Carrinho"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCarrinhoActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnMeusPedidos">
               <Properties>

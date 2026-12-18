@@ -1,5 +1,6 @@
 package br.com.ifba.prg03cauaoliveirabarreto.entity;
 
+import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,21 +14,26 @@ class PedidoTest {
         return usuario;
     }
 
+    private Pedido criarPedido() {
+        return new Pedido(criarUsuario(), "Rua A, 10");
+    }
+
+    private Produto criarProduto(String preco) {
+        return new Produto("Óleo 5W30", "Óleo sintético", new BigDecimal(preco), "Lubrificantes", 10);
+    }
+
     @Test
     void pedidoRecemCriado_deveNascerComStatusAberto() {
-        Pedido pedido = new Pedido(criarUsuario());
-
-        assertEquals(StatusPedido.ABERTO, pedido.getStatus());
+        assertEquals(StatusPedido.ABERTO, criarPedido().getStatus());
     }
 
     @Test
     void adicionarItem_deveAumentarOTamanhoDaLista() {
-        Pedido pedido = new Pedido(criarUsuario());
-        Produto produto = new Produto(1, "Óleo 5W30", "Óleo sintético", 60.00);
+        Pedido pedido = criarPedido();
 
         assertEquals(0, pedido.getItens().size());
 
-        pedido.adicionarItem(new ItemPedido(produto, 2));
+        pedido.adicionarItem(new ItemPedido(criarProduto("60.00"), 2));
 
         assertEquals(1, pedido.getItens().size());
     }
@@ -35,16 +41,15 @@ class PedidoTest {
     @Test
     void getUsuario_deveRetornarOObjetoRelacionadoPeloGetter() {
         Usuario usuario = criarUsuario();
-        Pedido pedido = new Pedido(usuario);
+        Pedido pedido = new Pedido(usuario, "Rua A, 10");
 
         assertEquals(usuario, pedido.getUsuario());
     }
 
     @Test
     void getItens_naoDeveExporALitaInternaDoPedido() {
-        Pedido pedido = new Pedido(criarUsuario());
-        Produto produto = new Produto(1, "Óleo 5W30", "Óleo sintético", 60.00);
-        pedido.adicionarItem(new ItemPedido(produto, 1));
+        Pedido pedido = criarPedido();
+        pedido.adicionarItem(new ItemPedido(criarProduto("60.00"), 1));
 
         //Tenta alterar a lista retornada pelo getter
         pedido.getItens().clear();
@@ -55,8 +60,15 @@ class PedidoTest {
 
     @Test
     void adicionarItem_deveLancarExcecao_quandoItemForNulo() {
-        Pedido pedido = new Pedido(criarUsuario());
+        assertThrows(IllegalArgumentException.class, () -> criarPedido().adicionarItem(null));
+    }
 
-        assertThrows(IllegalArgumentException.class, () -> pedido.adicionarItem(null));
+    @Test
+    void getValorTotal_deveSomarOsSubtotaisDosItens() {
+        Pedido pedido = criarPedido();
+        pedido.adicionarItem(new ItemPedido(criarProduto("60.00"), 2));
+        pedido.adicionarItem(new ItemPedido(criarProduto("10.50"), 1));
+
+        assertEquals(0, new BigDecimal("130.50").compareTo(pedido.getValorTotal()));
     }
 }
