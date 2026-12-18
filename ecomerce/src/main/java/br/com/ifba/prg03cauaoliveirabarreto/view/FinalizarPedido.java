@@ -1,20 +1,39 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
+import br.com.ifba.prg03cauaoliveirabarreto.service.CarrinhoCompras;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
+import javax.swing.JOptionPane;
+
 /**
+ * Checkout: o cliente confirma o endereço de entrega e o pedido é gravado.
+ * Se faltar estoque, o service recusa e a mensagem aparece aqui.
  *
  * @author Admin
  */
 public class FinalizarPedido extends javax.swing.JPanel {
 
+    private final PedidoIController controller;
+    private final SessaoUsuario sessao;
+    private final Home home;
+
     /**
      * Creates new form FinalizarPedido
      */
-    public FinalizarPedido() {
+    public FinalizarPedido(PedidoIController controller, SessaoUsuario sessao, Home home) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
+        this.home = java.util.Objects.requireNonNull(home);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        CarrinhoCompras carrinho = sessao.getCarrinho();
+        lblResumo.setText(carrinho.getItens().size() + " item(ns) - Total: " + Formato.moeda(carrinho.getTotal()));
+        //começa com o endereço do cadastro, mas o cliente pode trocar para este pedido
+        String enderecoCadastro = sessao.getUsuarioLogado().getEndereco();
+        txtEndereco.setText(enderecoCadastro == null ? "" : enderecoCadastro);
     }
 
     /**
@@ -26,19 +45,67 @@ public class FinalizarPedido extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        lblResumo = new javax.swing.JLabel();
+        pnlCentro = new javax.swing.JPanel();
+        lblEndereco = new javax.swing.JLabel();
+        txtEndereco = new javax.swing.JTextField();
+        pnlBotoes = new javax.swing.JPanel();
+        btnConfirmar = new javax.swing.JButton();
+        btnVoltar = new javax.swing.JButton();
+
+        setLayout(new java.awt.BorderLayout());
+
+        lblResumo.setText("Resumo");
+        add(lblResumo, java.awt.BorderLayout.PAGE_START);
+
+        pnlCentro.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        lblEndereco.setText("Endereço de entrega:");
+        pnlCentro.add(lblEndereco);
+
+        txtEndereco.setColumns(35);
+        pnlCentro.add(txtEndereco);
+
+        add(pnlCentro, java.awt.BorderLayout.CENTER);
+
+        pnlBotoes.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        btnConfirmar.setText("Confirmar pedido");
+        btnConfirmar.addActionListener(this::btnConfirmarActionPerformed);
+        pnlBotoes.add(btnConfirmar);
+
+        btnVoltar.setText("Voltar ao carrinho");
+        btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        pnlBotoes.add(btnVoltar);
+
+        add(pnlBotoes, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
+        Pedido pedido;
+        try {
+            pedido = controller.finalizar(sessao.getUsuarioLogado(), sessao.getCarrinho().getItens(),
+                    txtEndereco.getText());
+        } catch (NegocioException | PersistenciaException e) {
+            //sem estoque (ou erro de banco): nada foi gravado, o carrinho continua como estava
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Pedido não finalizado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        sessao.getCarrinho().limpar();
+        JOptionPane.showMessageDialog(this, "Pedido " + pedido.getId() + " realizado! Total: "
+                + Formato.moeda(pedido.getValorTotal()));
+        home.abrirCatalogo();
+    }//GEN-LAST:event_btnConfirmarActionPerformed
+
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        home.abrirCarrinho();
+    }//GEN-LAST:event_btnVoltarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnConfirmar;
+    private javax.swing.JButton btnVoltar;
+    private javax.swing.JLabel lblEndereco;
+    private javax.swing.JLabel lblResumo;
+    private javax.swing.JPanel pnlBotoes;
+    private javax.swing.JPanel pnlCentro;
+    private javax.swing.JTextField txtEndereco;
     // End of variables declaration//GEN-END:variables
 }

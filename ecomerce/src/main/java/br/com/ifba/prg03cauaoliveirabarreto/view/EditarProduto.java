@@ -1,20 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Produto;
+import java.awt.Window;
+
 /**
+ * Diálogo de edição de produto: o mesmo FormularioProduto do cadastro, já preenchido
+ * com o produto escolhido (sem o campo de estoque).
  *
  * @author Admin
  */
-public class EditarProduto extends javax.swing.JPanel {
+public class EditarProduto extends javax.swing.JDialog {
 
     /**
      * Creates new form EditarProduto
      */
-    public EditarProduto() {
+    public EditarProduto(Window dono, ProdutoIController controller, Produto produto, Runnable aoSalvar) {
+        super(dono, "Editar produto", ModalityType.APPLICATION_MODAL);
         initComponents();
+        FormularioProduto formulario = new FormularioProduto(controller,
+                java.util.Objects.requireNonNull(produto), aoSalvar, this::dispose);
+        getContentPane().add(formulario, java.awt.BorderLayout.CENTER);
+        getRootPane().setDefaultButton(formulario.getBtnSalvar());
+        pack();
+        setLocationRelativeTo(dono);
     }
 
     /**
@@ -26,19 +35,12 @@ public class EditarProduto extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        pack();
     }// </editor-fold>//GEN-END:initComponents
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
+
     // End of variables declaration//GEN-END:variables
 }

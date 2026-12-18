@@ -1,20 +1,38 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Produto;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Tela do admin: lista os produtos e abre cadastro, edição, ajuste de estoque e remoção.
+ * É um JPanel que a Home coloca no centro (a Home confere o perfil antes de abrir).
  *
  * @author Admin
  */
 public class GestaoProdutos extends javax.swing.JPanel {
 
+    private final ProdutoIController controller;
+    //Modelo da tabela (criado pelo designer) e os produtos que ela mostra agora (mesma ordem das linhas)
+    private final DefaultTableModel modelo;
+    private List<Produto> exibidos = List.of();
+
     /**
-     * Creates new form ListagemProduto
+     * Creates new form GestaoProdutos
      */
-    public GestaoProdutos() {
+    public GestaoProdutos(ProdutoIController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modelo = (DefaultTableModel) tabela.getModel();
+        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        recarregar();
     }
 
     /**
@@ -26,19 +44,118 @@ public class GestaoProdutos extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlBotoes = new javax.swing.JPanel();
+        btnNovo = new javax.swing.JButton();
+        btnEditar = new javax.swing.JButton();
+        btnEstoque = new javax.swing.JButton();
+        btnRemover = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlBotoes.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        btnNovo.setText("Novo produto");
+        btnNovo.addActionListener(this::btnNovoActionPerformed);
+        pnlBotoes.add(btnNovo);
+
+        btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
+        pnlBotoes.add(btnEditar);
+
+        btnEstoque.setText("Ajustar estoque");
+        btnEstoque.addActionListener(this::btnEstoqueActionPerformed);
+        pnlBotoes.add(btnEstoque);
+
+        btnRemover.setText("Remover");
+        btnRemover.addActionListener(this::btnRemoverActionPerformed);
+        pnlBotoes.add(btnRemover);
+
+        add(pnlBotoes, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nome", "Categoria", "Preço", "Estoque"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    //Consulta todos os produtos e atualiza a tabela
+    private void recarregar() {
+        exibidos = controller.buscar("", "");
+        modelo.setRowCount(0);
+        for (Produto p : exibidos) {
+            modelo.addRow(new Object[]{p.getNome(), p.getCategoria(), Formato.moeda(p.getPreco()), p.getEstoque()});
+        }
+    }
+
+    //Produto da linha escolhida (avisa se nenhuma estiver escolhida)
+    private Produto selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um produto na tabela.", "Aviso",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return null;
+        }
+        return exibidos.get(linha);
+    }
+
+    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
+        new RegistroProduto(SwingUtilities.getWindowAncestor(this), controller, this::recarregar).setVisible(true);
+    }//GEN-LAST:event_btnNovoActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        Produto p = selecionado();
+        if (p != null) {
+            new EditarProduto(SwingUtilities.getWindowAncestor(this), controller, p, this::recarregar).setVisible(true);
+        }
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnEstoqueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEstoqueActionPerformed
+        Produto p = selecionado();
+        if (p != null) {
+            new GestaoEstoque(SwingUtilities.getWindowAncestor(this), controller, p, this::recarregar).setVisible(true);
+        }
+    }//GEN-LAST:event_btnEstoqueActionPerformed
+
+    private void btnRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverActionPerformed
+        Produto p = selecionado();
+        if (p == null) {
+            return;
+        }
+        int resposta = JOptionPane.showConfirmDialog(this, "Remover o produto \"" + p.getNome() + "\"?",
+                "Confirmar remoção", JOptionPane.YES_NO_OPTION);
+        if (resposta != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            controller.delete(p);
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
+        }
+        recarregar();
+    }//GEN-LAST:event_btnRemoverActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEditar;
+    private javax.swing.JButton btnEstoque;
+    private javax.swing.JButton btnNovo;
+    private javax.swing.JButton btnRemover;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel pnlBotoes;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

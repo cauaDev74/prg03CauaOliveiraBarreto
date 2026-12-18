@@ -4,6 +4,8 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
@@ -19,6 +21,9 @@ import org.springframework.stereotype.Component;
 public class LoginView extends javax.swing.JFrame {
 
     private final UsuarioIController controller;
+    //repassados à Home (e às telas que voltam ao login) para ela abrir produtos e pedidos
+    private final ProdutoIController produtoController;
+    private final PedidoIController pedidoController;
     private final SessaoUsuario sessao;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginView.class.getName());
@@ -26,7 +31,10 @@ public class LoginView extends javax.swing.JFrame {
     /**
      * Creates new form LoginView
      */
-    public LoginView(UsuarioIController controller, SessaoUsuario sessao) {
+    public LoginView(UsuarioIController controller, ProdutoIController produtoController,
+            PedidoIController pedidoController, SessaoUsuario sessao) {
+        this.produtoController = java.util.Objects.requireNonNull(produtoController);
+        this.pedidoController = java.util.Objects.requireNonNull(pedidoController);
         this.controller = java.util.Objects.requireNonNull(controller);
         this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
@@ -184,7 +192,7 @@ public class LoginView extends javax.swing.JFrame {
         sessao.entrar(controller.findByLogin(login));
         javax.swing.JFrame janela = new javax.swing.JFrame("Carvia - Home");
         janela.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        janela.setContentPane(new Home(controller, sessao));
+        janela.setContentPane(new Home(controller, produtoController, pedidoController, sessao));
         janela.setSize(800, 500);
         janela.setLocationRelativeTo(null);
         janela.setVisible(true);
@@ -199,7 +207,7 @@ public class LoginView extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSenhaActionPerformed
 
     private void lblLinkCadastroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkCadastroMouseClicked
-        CadastroView cadastro = new CadastroView(controller, sessao);
+        CadastroView cadastro = new CadastroView(controller, produtoController, pedidoController, sessao);
         cadastro.setVisible(true);
         
         this.dispose();

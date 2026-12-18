@@ -7,6 +7,8 @@ package br.com.ifba.prg03cauaoliveirabarreto.view;
 
 import br.com.ifba.infrastructure.exception.NegocioException;
 import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Perfil;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
@@ -25,13 +27,19 @@ public class CadastroView extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroView.class.getName());
 
     private final UsuarioIController controller;
+    //repassados à Home (e às telas que voltam ao login) para ela abrir produtos e pedidos
+    private final ProdutoIController produtoController;
+    private final PedidoIController pedidoController;
     //repassada à LoginView quando o usuário volta para o login
     private final SessaoUsuario sessao;
 
     /**
      * Creates new form CadastroView
      */
-    public CadastroView(UsuarioIController controller, SessaoUsuario sessao) {
+    public CadastroView(UsuarioIController controller, ProdutoIController produtoController,
+            PedidoIController pedidoController, SessaoUsuario sessao) {
+        this.produtoController = java.util.Objects.requireNonNull(produtoController);
+        this.pedidoController = java.util.Objects.requireNonNull(pedidoController);
         this.controller = java.util.Objects.requireNonNull(controller);
         this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
@@ -215,7 +223,7 @@ public class CadastroView extends javax.swing.JFrame {
             //sem ninguém logado a tela veio do login: volta para ele.
             //com admin logado veio da listagem: só fecha (a listagem recarrega sozinha)
             if (!sessao.estaLogado()) {
-                new LoginView(controller, sessao).setVisible(true);
+                new LoginView(controller, produtoController, pedidoController, sessao).setVisible(true);
             }
             dispose();
         }
@@ -287,7 +295,7 @@ public class CadastroView extends javax.swing.JFrame {
 
     private void lblLinkLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLinkLoginMouseClicked
         
-        LoginView login = new LoginView(controller, sessao);
+        LoginView login = new LoginView(controller, produtoController, pedidoController, sessao);
         login.setVisible(true);
         
         this.dispose();

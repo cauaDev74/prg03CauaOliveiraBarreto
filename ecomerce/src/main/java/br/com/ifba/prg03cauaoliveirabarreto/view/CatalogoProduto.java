@@ -1,22 +1,45 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Produto;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Catálogo do cliente: busca por nome, filtro por categoria e botão de adicionar ao carrinho.
+ * Era um JFrame; virou JPanel que a Home coloca no centro.
  *
  * @author Admin
  */
-public class CatalogoProduto extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CatalogoProduto.class.getName());
+public class CatalogoProduto extends javax.swing.JPanel {
+
+    private static final String TODAS = "Todas as categorias";
+
+    private final ProdutoIController controller;
+    private final SessaoUsuario sessao;
+    //Modelo da tabela (criado pelo designer) e os produtos que ela mostra agora (mesma ordem das linhas)
+    private final DefaultTableModel modelo;
+    private List<Produto> exibidos = List.of();
 
     /**
      * Creates new form CatalogoProduto
      */
-    public CatalogoProduto() {
+    public CatalogoProduto(ProdutoIController controller, SessaoUsuario sessao) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modelo = (DefaultTableModel) tabela.getModel();
+        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        carregarCategorias();
+        buscar();
     }
 
     /**
@@ -28,47 +51,132 @@ public class CatalogoProduto extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        pnlTopo = new javax.swing.JPanel();
+        lblNome = new javax.swing.JLabel();
+        txtBusca = new javax.swing.JTextField();
+        cmbCategoria = new javax.swing.JComboBox<>();
+        btnBuscar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+        pnlRodape = new javax.swing.JPanel();
+        lblQuantidade = new javax.swing.JLabel();
+        spnQuantidade = new javax.swing.JSpinner();
+        btnAdicionar = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setLayout(new java.awt.BorderLayout());
 
-        pack();
+        pnlTopo.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        lblNome.setText("Nome:");
+        pnlTopo.add(lblNome);
+
+        txtBusca.setColumns(18);
+        txtBusca.addActionListener(this::txtBuscaActionPerformed);
+        pnlTopo.add(txtBusca);
+
+        cmbCategoria.addActionListener(this::cmbCategoriaActionPerformed);
+        pnlTopo.add(cmbCategoria);
+
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+        pnlTopo.add(btnBuscar);
+
+        add(pnlTopo, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nome", "Descrição", "Categoria", "Preço", "Estoque"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        pnlRodape.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        lblQuantidade.setText("Quantidade:");
+        pnlRodape.add(lblQuantidade);
+
+        spnQuantidade.setModel(new javax.swing.SpinnerNumberModel(1, 1, 1000, 1));
+        pnlRodape.add(spnQuantidade);
+
+        btnAdicionar.setText("Adicionar ao carrinho");
+        btnAdicionar.addActionListener(this::btnAdicionarActionPerformed);
+        pnlRodape.add(btnAdicionar);
+
+        add(pnlRodape, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CatalogoProduto().setVisible(true));
+    //"Todas" mais as categorias já cadastradas (setModel não dispara a busca)
+    private void carregarCategorias() {
+        List<String> itens = new ArrayList<>();
+        itens.add(TODAS);
+        itens.addAll(controller.categorias());
+        cmbCategoria.setModel(new DefaultComboBoxModel<>(itens.toArray(new String[0])));
     }
 
+    private void buscar() {
+        String categoria = TODAS.equals(cmbCategoria.getSelectedItem()) ? "" : (String) cmbCategoria.getSelectedItem();
+        exibidos = controller.buscar(txtBusca.getText(), categoria);
+        modelo.setRowCount(0);
+        for (Produto p : exibidos) {
+            modelo.addRow(new Object[]{p.getNome(), p.getDescricao(), p.getCategoria(),
+                Formato.moeda(p.getPreco()), p.getEstoque()});
+        }
+    }
+
+    private void txtBuscaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscaActionPerformed
+        buscar();
+    }//GEN-LAST:event_txtBuscaActionPerformed
+
+    private void cmbCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoriaActionPerformed
+        buscar();
+    }//GEN-LAST:event_cmbCategoriaActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        buscar();
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarActionPerformed
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um produto na tabela.", "Aviso",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        Produto produto = exibidos.get(linha);
+        if (produto.getEstoque() <= 0) {
+            JOptionPane.showMessageDialog(this, "Produto sem estoque.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            sessao.getCarrinho().adicionar(produto, (Integer) spnQuantidade.getValue());
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "\"" + produto.getNome() + "\" adicionado ao carrinho.");
+    }//GEN-LAST:event_btnAdicionarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdicionar;
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JComboBox<String> cmbCategoria;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblNome;
+    private javax.swing.JLabel lblQuantidade;
+    private javax.swing.JPanel pnlRodape;
+    private javax.swing.JPanel pnlTopo;
+    private javax.swing.JSpinner spnQuantidade;
+    private javax.swing.JTable tabela;
+    private javax.swing.JTextField txtBusca;
     // End of variables declaration//GEN-END:variables
 }

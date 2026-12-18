@@ -4,6 +4,8 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
@@ -21,6 +23,9 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ListagemUsuarioView.class.getName());
 
     private final UsuarioIController controller;
+    //repassados à Home (e às telas que voltam ao login) para ela abrir produtos e pedidos
+    private final ProdutoIController produtoController;
+    private final PedidoIController pedidoController;
     private final SessaoUsuario sessao;
 
     //Modelo da tabela (criado pelo designer) e os usuários que ela mostra agora
@@ -33,12 +38,15 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     /**
      * Creates new form ListagemUsuarioView
      */
-    public ListagemUsuarioView(UsuarioIController controller, SessaoUsuario sessao) {
+    public ListagemUsuarioView(UsuarioIController controller, ProdutoIController produtoController,
+            PedidoIController pedidoController, SessaoUsuario sessao) {
         //tela de admin: cliente (ou ninguém logado) não consegue abrir
         if (!sessao.isAdmin()) {
             throw new IllegalStateException("Acesso restrito a administradores.");
         }
         this.sessao = sessao;
+        this.produtoController = java.util.Objects.requireNonNull(produtoController);
+        this.pedidoController = java.util.Objects.requireNonNull(pedidoController);
         this.controller = java.util.Objects.requireNonNull(controller);
         initComponents();
         modeloTabela = (DefaultTableModel) tabelaUsuarios.getModel();
@@ -163,7 +171,7 @@ public class ListagemUsuarioView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        CadastroView cadastro = new CadastroView(controller, sessao);
+        CadastroView cadastro = new CadastroView(controller, produtoController, pedidoController, sessao);
         //Por padrão a tela de cadastro encerra a aplicação inteira ao fechar;
         //aqui ela só fecha a si mesma
         cadastro.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);

@@ -9,6 +9,9 @@ public class SessaoUsuario {
 
     private Usuario usuarioLogado;
 
+    //Carrinho ligado à sessão: cada login começa com ele vazio (sair() esvazia)
+    private final CarrinhoCompras carrinho = new CarrinhoCompras();
+
     public void entrar(Usuario usuario) {
         this.usuarioLogado = usuario;
     }
@@ -16,10 +19,15 @@ public class SessaoUsuario {
     //logout: esquece o usuário
     public void sair() {
         this.usuarioLogado = null;
+        this.carrinho.limpar();
     }
 
     public Usuario getUsuarioLogado() {
         return usuarioLogado;
+    }
+
+    public CarrinhoCompras getCarrinho() {
+        return carrinho;
     }
 
     public boolean estaLogado() {

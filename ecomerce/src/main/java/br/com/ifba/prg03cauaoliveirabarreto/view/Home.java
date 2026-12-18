@@ -4,10 +4,13 @@
  */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 /**
@@ -19,12 +22,18 @@ import javax.swing.SwingUtilities;
 public class Home extends javax.swing.JPanel {
 
     private final UsuarioIController controller;
+    //repassados à Home (e às telas que voltam ao login) para ela abrir produtos e pedidos
+    private final ProdutoIController produtoController;
+    private final PedidoIController pedidoController;
     private final SessaoUsuario sessao;
 
     /**
      * Creates new form Home
      */
-    public Home(UsuarioIController controller, SessaoUsuario sessao) {
+    public Home(UsuarioIController controller, ProdutoIController produtoController,
+            PedidoIController pedidoController, SessaoUsuario sessao) {
+        this.produtoController = java.util.Objects.requireNonNull(produtoController);
+        this.pedidoController = java.util.Objects.requireNonNull(pedidoController);
         this.controller = java.util.Objects.requireNonNull(controller);
         this.sessao = java.util.Objects.requireNonNull(sessao);
         initComponents();
@@ -87,8 +96,8 @@ public class Home extends javax.swing.JPanel {
         btnUsuarios.addActionListener(this::btnUsuariosActionPerformed);
         pnlMenuAdmin.add(btnUsuarios);
 
-        btnProdutos.setText("Produtos (em breve)");
-        btnProdutos.setEnabled(false);
+        btnProdutos.setText("Produtos");
+        btnProdutos.addActionListener(this::btnProdutosActionPerformed);
         pnlMenuAdmin.add(btnProdutos);
 
         btnPedidos.setText("Pedidos (em breve)");
@@ -99,12 +108,12 @@ public class Home extends javax.swing.JPanel {
 
         pnlMenuCliente.setLayout(new java.awt.GridLayout(3, 1, 0, 6));
 
-        btnCatalogo.setText("Catálogo (em breve)");
-        btnCatalogo.setEnabled(false);
+        btnCatalogo.setText("Catálogo");
+        btnCatalogo.addActionListener(this::btnCatalogoActionPerformed);
         pnlMenuCliente.add(btnCatalogo);
 
-        btnCarrinho.setText("Carrinho (em breve)");
-        btnCarrinho.setEnabled(false);
+        btnCarrinho.setText("Carrinho");
+        btnCarrinho.addActionListener(this::btnCarrinhoActionPerformed);
         pnlMenuCliente.add(btnCarrinho);
 
         btnMeusPedidos.setText("Meus pedidos (em breve)");
@@ -128,7 +137,7 @@ public class Home extends javax.swing.JPanel {
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
         sessao.sair();
         SwingUtilities.getWindowAncestor(this).dispose();
-        new LoginView(controller, sessao).setVisible(true);
+        new LoginView(controller, produtoController, pedidoController, sessao).setVisible(true);
     }//GEN-LAST:event_btnSairActionPerformed
 
     //Segunda barreira (a primeira é o menu): confere o perfil antes de abrir a tela de admin
@@ -138,12 +147,51 @@ public class Home extends javax.swing.JPanel {
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-        ListagemUsuarioView listagem = new ListagemUsuarioView(controller, sessao);
+        ListagemUsuarioView listagem = new ListagemUsuarioView(controller, produtoController, pedidoController, sessao);
         //fecha só a listagem, sem encerrar o programa
         listagem.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         listagem.setVisible(true);
     }//GEN-LAST:event_btnUsuariosActionPerformed
 
+
+    private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
+        //mesma barreira dupla da listagem de usuários: o menu esconde, aqui confere de novo
+        if (!sessao.isAdmin()) {
+            JOptionPane.showMessageDialog(this, "Acesso restrito a administradores.", "Acesso negado",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        mostrar(new GestaoProdutos(produtoController));
+    }//GEN-LAST:event_btnProdutosActionPerformed
+
+    private void btnCatalogoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCatalogoActionPerformed
+        abrirCatalogo();
+    }//GEN-LAST:event_btnCatalogoActionPerformed
+
+    private void btnCarrinhoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCarrinhoActionPerformed
+        abrirCarrinho();
+    }//GEN-LAST:event_btnCarrinhoActionPerformed
+
+    //Troca o painel do centro (as telas novas são painéis dentro desta mesma janela)
+    private void mostrar(JPanel painel) {
+        pnlCentral.removeAll();
+        pnlCentral.add(painel, java.awt.BorderLayout.CENTER);
+        pnlCentral.revalidate();
+        pnlCentral.repaint();
+    }
+
+    //As telas abaixo são chamadas também pelos painéis (Carrinho, FinalizarPedido) para navegar
+    public void abrirCatalogo() {
+        mostrar(new CatalogoProduto(produtoController, sessao));
+    }
+
+    public void abrirCarrinho() {
+        mostrar(new Carrinho(sessao, this));
+    }
+
+    public void abrirFinalizarPedido() {
+        mostrar(new FinalizarPedido(pedidoController, sessao, this));
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCarrinho;

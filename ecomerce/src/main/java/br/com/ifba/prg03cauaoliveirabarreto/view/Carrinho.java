@@ -1,20 +1,39 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedido;
+import br.com.ifba.prg03cauaoliveirabarreto.service.CarrinhoCompras;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Carrinho do cliente: mostra os itens, altera a quantidade, remove e segue para o checkout.
+ * Os dados ficam em memória, no CarrinhoCompras da sessão.
  *
  * @author Admin
  */
 public class Carrinho extends javax.swing.JPanel {
 
+    private final CarrinhoCompras carrinho;
+    private final Home home;
+    //Modelo da tabela (criado pelo designer) e os itens que ela mostra agora (mesma ordem das linhas)
+    private final DefaultTableModel modelo;
+    private List<ItemPedido> exibidos = List.of();
+
     /**
      * Creates new form Carrinho
      */
-    public Carrinho() {
+    public Carrinho(SessaoUsuario sessao, Home home) {
+        this.carrinho = java.util.Objects.requireNonNull(sessao).getCarrinho();
+        this.home = java.util.Objects.requireNonNull(home);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modelo = (DefaultTableModel) tabela.getModel();
+        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        recarregar();
     }
 
     /**
@@ -26,19 +45,126 @@ public class Carrinho extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlTopo = new javax.swing.JPanel();
+        lblNovaQuantidade = new javax.swing.JLabel();
+        spnQuantidade = new javax.swing.JSpinner();
+        btnAlterar = new javax.swing.JButton();
+        btnRemover = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+        pnlRodape = new javax.swing.JPanel();
+        lblTotal = new javax.swing.JLabel();
+        btnFinalizar = new javax.swing.JButton();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlTopo.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        lblNovaQuantidade.setText("Nova quantidade:");
+        pnlTopo.add(lblNovaQuantidade);
+
+        spnQuantidade.setModel(new javax.swing.SpinnerNumberModel(1, 1, 1000, 1));
+        pnlTopo.add(spnQuantidade);
+
+        btnAlterar.setText("Alterar quantidade");
+        btnAlterar.addActionListener(this::btnAlterarActionPerformed);
+        pnlTopo.add(btnAlterar);
+
+        btnRemover.setText("Remover");
+        btnRemover.addActionListener(this::btnRemoverActionPerformed);
+        pnlTopo.add(btnRemover);
+
+        add(pnlTopo, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Produto", "Quantidade", "Preço", "Subtotal"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        pnlRodape.setLayout(new java.awt.BorderLayout());
+        lblTotal.setText("Total:");
+        pnlRodape.add(lblTotal, java.awt.BorderLayout.LINE_START);
+
+        btnFinalizar.setText("Finalizar pedido");
+        btnFinalizar.addActionListener(this::btnFinalizarActionPerformed);
+        pnlRodape.add(btnFinalizar, java.awt.BorderLayout.LINE_END);
+
+        add(pnlRodape, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void recarregar() {
+        exibidos = carrinho.getItens();
+        modelo.setRowCount(0);
+        for (ItemPedido item : exibidos) {
+            modelo.addRow(new Object[]{item.getProduto().getNome(), item.getQuantidade(),
+                Formato.moeda(item.getPrecoUnitario()), Formato.moeda(item.getSubtotal())});
+        }
+        lblTotal.setText("Total: " + Formato.moeda(carrinho.getTotal()));
+    }
+
+    //Item da linha escolhida (avisa se nenhuma estiver escolhida)
+    private ItemPedido selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um item na tabela.", "Aviso",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return null;
+        }
+        return exibidos.get(linha);
+    }
+
+    private void btnAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarActionPerformed
+        ItemPedido item = selecionado();
+        if (item == null) {
+            return;
+        }
+        try {
+            carrinho.alterarQuantidade(item.getProduto().getId(), (Integer) spnQuantidade.getValue());
+        } catch (NegocioException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
+        }
+        recarregar();
+    }//GEN-LAST:event_btnAlterarActionPerformed
+
+    private void btnRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverActionPerformed
+        ItemPedido item = selecionado();
+        if (item != null) {
+            carrinho.remover(item.getProduto().getId());
+            recarregar();
+        }
+    }//GEN-LAST:event_btnRemoverActionPerformed
+
+    private void btnFinalizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizarActionPerformed
+        if (carrinho.estaVazio()) {
+            JOptionPane.showMessageDialog(this, "O carrinho está vazio.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        home.abrirFinalizarPedido();
+    }//GEN-LAST:event_btnFinalizarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAlterar;
+    private javax.swing.JButton btnFinalizar;
+    private javax.swing.JButton btnRemover;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblNovaQuantidade;
+    private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel pnlRodape;
+    private javax.swing.JPanel pnlTopo;
+    private javax.swing.JSpinner spnQuantidade;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

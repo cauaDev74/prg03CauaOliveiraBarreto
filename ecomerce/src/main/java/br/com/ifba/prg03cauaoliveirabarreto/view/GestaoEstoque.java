@@ -1,20 +1,39 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Produto;
+import java.awt.Window;
+import javax.swing.JOptionPane;
+
 /**
+ * Diálogo do admin para definir o novo estoque de um produto.
  *
  * @author Admin
  */
-public class GestaoEstoque extends javax.swing.JPanel {
+public class GestaoEstoque extends javax.swing.JDialog {
+
+    private final ProdutoIController controller;
+    private final Produto produto;
+    private final Runnable aoSalvar;
 
     /**
      * Creates new form GestaoEstoque
      */
-    public GestaoEstoque() {
+    public GestaoEstoque(Window dono, ProdutoIController controller, Produto produto, Runnable aoSalvar) {
+        super(dono, "Ajustar estoque", ModalityType.APPLICATION_MODAL);
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.produto = java.util.Objects.requireNonNull(produto);
+        this.aoSalvar = aoSalvar;
         initComponents();
+        pnlCampos.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 4, 12));
+        lblProduto.setText(produto.getNome());
+        lblEstoqueAtual.setText(String.valueOf(produto.getEstoque()));
+        spnEstoque.setValue(produto.getEstoque());
+        //o pack() do initComponents já rodou: centraliza em cima da janela de trás
+        pack();
+        setLocationRelativeTo(dono);
     }
 
     /**
@@ -26,19 +45,81 @@ public class GestaoEstoque extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlCampos = new javax.swing.JPanel();
+        lblRotuloProduto = new javax.swing.JLabel();
+        lblProduto = new javax.swing.JLabel();
+        lblRotuloAtual = new javax.swing.JLabel();
+        lblEstoqueAtual = new javax.swing.JLabel();
+        lblRotuloNovo = new javax.swing.JLabel();
+        spnEstoque = new javax.swing.JSpinner();
+        pnlBotoes = new javax.swing.JPanel();
+        btnSalvar = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        pnlCampos.setLayout(new java.awt.GridLayout(0, 2, 8, 8));
+        lblRotuloProduto.setText("Produto:");
+        pnlCampos.add(lblRotuloProduto);
+
+        lblProduto.setText("-");
+        pnlCampos.add(lblProduto);
+
+        lblRotuloAtual.setText("Estoque atual:");
+        pnlCampos.add(lblRotuloAtual);
+
+        lblEstoqueAtual.setText("0");
+        pnlCampos.add(lblEstoqueAtual);
+
+        lblRotuloNovo.setText("Novo estoque:");
+        pnlCampos.add(lblRotuloNovo);
+
+        spnEstoque.setModel(new javax.swing.SpinnerNumberModel(0, 0, 1000000, 1));
+        pnlCampos.add(spnEstoque);
+
+        getContentPane().add(pnlCampos, java.awt.BorderLayout.CENTER);
+
+        pnlBotoes.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        btnSalvar.setText("Salvar");
+        btnSalvar.addActionListener(this::btnSalvarActionPerformed);
+        pnlBotoes.add(btnSalvar);
+
+        btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
+        pnlBotoes.add(btnCancelar);
+
+        getContentPane().add(pnlBotoes, java.awt.BorderLayout.PAGE_END);
+
+        pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        try {
+            controller.ajustarEstoque(produto.getId(), (Integer) spnEstoque.getValue());
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (aoSalvar != null) {
+            aoSalvar.run();
+        }
+        dispose();
+    }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnSalvar;
+    private javax.swing.JLabel lblEstoqueAtual;
+    private javax.swing.JLabel lblProduto;
+    private javax.swing.JLabel lblRotuloAtual;
+    private javax.swing.JLabel lblRotuloNovo;
+    private javax.swing.JLabel lblRotuloProduto;
+    private javax.swing.JPanel pnlBotoes;
+    private javax.swing.JPanel pnlCampos;
+    private javax.swing.JSpinner spnEstoque;
     // End of variables declaration//GEN-END:variables
 }
