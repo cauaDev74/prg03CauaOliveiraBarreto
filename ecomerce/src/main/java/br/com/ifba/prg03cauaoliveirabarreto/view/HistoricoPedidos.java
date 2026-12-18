@@ -1,20 +1,41 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
+import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Histórico do cliente: lista os pedidos dele (mais recente primeiro) e abre o detalhe com o status.
  *
  * @author Admin
  */
 public class HistoricoPedidos extends javax.swing.JPanel {
 
+    private final PedidoIController controller;
+    private final SessaoUsuario sessao;
+    private final Home home;
+    //Modelo da tabela (criado pelo designer) e os pedidos que ela mostra agora (mesma ordem das linhas)
+    private final DefaultTableModel modelo;
+    private List<Pedido> exibidos = List.of();
+
     /**
      * Creates new form HistoricoPedidos
      */
-    public HistoricoPedidos() {
+    public HistoricoPedidos(PedidoIController controller, SessaoUsuario sessao, Home home) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.sessao = java.util.Objects.requireNonNull(sessao);
+        this.home = java.util.Objects.requireNonNull(home);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modelo = (DefaultTableModel) tabela.getModel();
+        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        recarregar();
     }
 
     /**
@@ -26,19 +47,81 @@ public class HistoricoPedidos extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlBotoes = new javax.swing.JPanel();
+        btnDetalhe = new javax.swing.JButton();
+        btnAtualizar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlBotoes.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        btnDetalhe.setText("Ver detalhe");
+        btnDetalhe.addActionListener(this::btnDetalheActionPerformed);
+        pnlBotoes.add(btnDetalhe);
+
+        btnAtualizar.setText("Atualizar");
+        btnAtualizar.addActionListener(this::btnAtualizarActionPerformed);
+        pnlBotoes.add(btnAtualizar);
+
+        add(pnlBotoes, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nº", "Data", "Status", "Itens", "Total"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    //Consulta os pedidos do usuário logado e atualiza a tabela
+    private void recarregar() {
+        try {
+            exibidos = controller.listarDoUsuario(sessao.getUsuarioLogado());
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        modelo.setRowCount(0);
+        for (Pedido p : exibidos) {
+            modelo.addRow(new Object[]{p.getId(), Formato.dataHora(p.getData()), p.getStatus(),
+                p.getItens().size(), Formato.moeda(p.getValorTotal())});
+        }
+    }
+
+    private void btnDetalheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetalheActionPerformed
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um pedido na tabela.", "Aviso",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        //o botão "Voltar" do detalhe reabre este histórico (já atualizado)
+        home.abrirDetalhePedido(exibidos.get(linha), home::abrirHistoricoPedidos);
+    }//GEN-LAST:event_btnDetalheActionPerformed
+
+    private void btnAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAtualizarActionPerformed
+        recarregar();
+    }//GEN-LAST:event_btnAtualizarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAtualizar;
+    private javax.swing.JButton btnDetalhe;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel pnlBotoes;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

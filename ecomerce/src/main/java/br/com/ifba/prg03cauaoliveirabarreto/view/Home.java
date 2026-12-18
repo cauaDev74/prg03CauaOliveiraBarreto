@@ -7,6 +7,7 @@ package br.com.ifba.prg03cauaoliveirabarreto.view;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.ProdutoIController;
 import br.com.ifba.prg03cauaoliveirabarreto.controller.UsuarioIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
 import br.com.ifba.prg03cauaoliveirabarreto.entity.Usuario;
 import br.com.ifba.prg03cauaoliveirabarreto.service.SessaoUsuario;
 import javax.swing.JOptionPane;
@@ -100,8 +101,8 @@ public class Home extends javax.swing.JPanel {
         btnProdutos.addActionListener(this::btnProdutosActionPerformed);
         pnlMenuAdmin.add(btnProdutos);
 
-        btnPedidos.setText("Pedidos (em breve)");
-        btnPedidos.setEnabled(false);
+        btnPedidos.setText("Pedidos");
+        btnPedidos.addActionListener(this::btnPedidosActionPerformed);
         pnlMenuAdmin.add(btnPedidos);
 
         pnlMenu.add(pnlMenuAdmin);
@@ -116,8 +117,8 @@ public class Home extends javax.swing.JPanel {
         btnCarrinho.addActionListener(this::btnCarrinhoActionPerformed);
         pnlMenuCliente.add(btnCarrinho);
 
-        btnMeusPedidos.setText("Meus pedidos (em breve)");
-        btnMeusPedidos.setEnabled(false);
+        btnMeusPedidos.setText("Meus pedidos");
+        btnMeusPedidos.addActionListener(this::btnMeusPedidosActionPerformed);
         pnlMenuCliente.add(btnMeusPedidos);
 
         pnlMenu.add(pnlMenuCliente);
@@ -172,6 +173,20 @@ public class Home extends javax.swing.JPanel {
         abrirCarrinho();
     }//GEN-LAST:event_btnCarrinhoActionPerformed
 
+    private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
+        //mesma barreira dupla: o menu esconde, aqui confere de novo
+        if (!sessao.isAdmin()) {
+            JOptionPane.showMessageDialog(this, "Acesso restrito a administradores.", "Acesso negado",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        abrirGestaoPedidos();
+    }//GEN-LAST:event_btnPedidosActionPerformed
+
+    private void btnMeusPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMeusPedidosActionPerformed
+        abrirHistoricoPedidos();
+    }//GEN-LAST:event_btnMeusPedidosActionPerformed
+
     //Troca o painel do centro (as telas novas são painéis dentro desta mesma janela)
     private void mostrar(JPanel painel) {
         pnlCentral.removeAll();
@@ -191,6 +206,19 @@ public class Home extends javax.swing.JPanel {
 
     public void abrirFinalizarPedido() {
         mostrar(new FinalizarPedido(pedidoController, sessao, this));
+    }
+
+    public void abrirHistoricoPedidos() {
+        mostrar(new HistoricoPedidos(pedidoController, sessao, this));
+    }
+
+    public void abrirGestaoPedidos() {
+        mostrar(new GestaoPedidos(pedidoController, this));
+    }
+
+    //Detalhe de um pedido; "aoVoltar" é a tela que o chamou (histórico do cliente ou gestão do admin)
+    public void abrirDetalhePedido(Pedido pedido, Runnable aoVoltar) {
+        mostrar(new DetalhePedido(pedido, aoVoltar));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

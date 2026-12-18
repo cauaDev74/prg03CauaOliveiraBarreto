@@ -95,7 +95,7 @@ public class GestaoEstoque extends javax.swing.JDialog {
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         try {
-            controller.ajustarEstoque(produto.getId(), (Integer) spnEstoque.getValue());
+            controller.ajustarEstoque(produto.getId(), Formato.inteiro(spnEstoque));
         } catch (NegocioException | PersistenciaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
             return;

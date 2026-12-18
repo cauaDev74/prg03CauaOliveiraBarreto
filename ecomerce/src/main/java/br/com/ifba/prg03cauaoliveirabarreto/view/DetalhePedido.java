@@ -1,20 +1,41 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.prg03cauaoliveirabarreto.entity.ItemPedido;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Detalhe de um pedido: status, data, endereço, itens e total. Só leitura.
+ * Serve ao cliente e ao admin; o "Voltar" executa o que quem abriu a tela pediu.
  *
  * @author Admin
  */
 public class DetalhePedido extends javax.swing.JPanel {
 
+    //o que fazer ao clicar em Voltar (reabrir o histórico ou a gestão)
+    private final Runnable aoVoltar;
+
     /**
      * Creates new form DetalhePedido
      */
-    public DetalhePedido() {
+    public DetalhePedido(Pedido pedido, Runnable aoVoltar) {
+        java.util.Objects.requireNonNull(pedido);
+        this.aoVoltar = java.util.Objects.requireNonNull(aoVoltar);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        //cabeçalho com os dados do pedido
+        lblNumero.setText("Pedido nº " + pedido.getId());
+        lblStatus.setText("Status: " + pedido.getStatus());
+        lblData.setText("Data: " + Formato.dataHora(pedido.getData()));
+        lblCliente.setText("Cliente: " + pedido.getUsuario().getNome());
+        lblEndereco.setText("Entrega em: " + pedido.getEnderecoEntrega());
+        //itens do pedido (o preço é o gravado no pedido, não o atual do produto)
+        DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
+        for (ItemPedido item : pedido.getItens()) {
+            modelo.addRow(new Object[]{item.getProduto().getNome(), item.getQuantidade(),
+                Formato.moeda(item.getPrecoUnitario()), Formato.moeda(item.getSubtotal())});
+        }
+        lblTotal.setText("Total: " + Formato.moeda(pedido.getValorTotal()));
     }
 
     /**
@@ -26,19 +47,86 @@ public class DetalhePedido extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlCabecalho = new javax.swing.JPanel();
+        lblNumero = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
+        lblData = new javax.swing.JLabel();
+        lblCliente = new javax.swing.JLabel();
+        lblEndereco = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+        pnlRodape = new javax.swing.JPanel();
+        lblTotal = new javax.swing.JLabel();
+        btnVoltar = new javax.swing.JButton();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlCabecalho.setLayout(new java.awt.GridLayout(5, 1));
+
+        lblNumero.setText("Pedido");
+        pnlCabecalho.add(lblNumero);
+
+        lblStatus.setText("Status");
+        pnlCabecalho.add(lblStatus);
+
+        lblData.setText("Data");
+        pnlCabecalho.add(lblData);
+
+        lblCliente.setText("Cliente");
+        pnlCabecalho.add(lblCliente);
+
+        lblEndereco.setText("Entrega em");
+        pnlCabecalho.add(lblEndereco);
+
+        add(pnlCabecalho, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Produto", "Quantidade", "Preço", "Subtotal"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        pnlRodape.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        lblTotal.setText("Total:");
+        pnlRodape.add(lblTotal);
+
+        btnVoltar.setText("Voltar");
+        btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        pnlRodape.add(btnVoltar);
+
+        add(pnlRodape, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        aoVoltar.run();
+    }//GEN-LAST:event_btnVoltarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVoltar;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblCliente;
+    private javax.swing.JLabel lblData;
+    private javax.swing.JLabel lblEndereco;
+    private javax.swing.JLabel lblNumero;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTotal;
+    private javax.swing.JPanel pnlCabecalho;
+    private javax.swing.JPanel pnlRodape;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }

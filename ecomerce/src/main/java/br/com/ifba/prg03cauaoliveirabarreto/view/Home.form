@@ -86,9 +86,11 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnPedidos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Pedidos (em breve)"/>
-                <Property name="enabled" type="boolean" value="false"/>
+                <Property name="text" type="java.lang.String" value="Pedidos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPedidosActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -118,9 +120,11 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnMeusPedidos">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Meus pedidos (em breve)"/>
-                <Property name="enabled" type="boolean" value="false"/>
+                <Property name="text" type="java.lang.String" value="Meus pedidos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnMeusPedidosActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>

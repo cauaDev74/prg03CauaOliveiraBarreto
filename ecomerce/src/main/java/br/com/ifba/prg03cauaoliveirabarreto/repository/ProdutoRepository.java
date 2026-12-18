@@ -26,4 +26,9 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long> {
     @Modifying(flushAutomatically = true)
     @Query("UPDATE Produto p SET p.estoque = p.estoque - :qtd WHERE p.id = :id AND p.estoque >= :qtd")
     int baixarEstoque(@Param("id") Long id, @Param("qtd") int qtd);
+
+    //Devolve ao estoque a quantidade de um item (usado ao cancelar um pedido)
+    @Modifying(flushAutomatically = true)
+    @Query("UPDATE Produto p SET p.estoque = p.estoque + :qtd WHERE p.id = :id")
+    int devolverEstoque(@Param("id") Long id, @Param("qtd") int qtd);
 }

@@ -1,20 +1,40 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package br.com.ifba.prg03cauaoliveirabarreto.view;
 
+import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
+import br.com.ifba.prg03cauaoliveirabarreto.controller.PedidoIController;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.Pedido;
+import br.com.ifba.prg03cauaoliveirabarreto.entity.StatusPedido;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 /**
+ * Tela do admin: lista todos os pedidos e muda o status (cancelar devolve o estoque).
+ * A Home confere o perfil antes de abrir.
  *
  * @author Admin
  */
 public class GestaoPedidos extends javax.swing.JPanel {
 
+    private final PedidoIController controller;
+    private final Home home;
+    //Modelo da tabela (criado pelo designer) e os pedidos que ela mostra agora (mesma ordem das linhas)
+    private final DefaultTableModel modelo;
+    private List<Pedido> exibidos = List.of();
+
     /**
      * Creates new form GestaoPedidos
      */
-    public GestaoPedidos() {
+    public GestaoPedidos(PedidoIController controller, Home home) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        this.home = java.util.Objects.requireNonNull(home);
         initComponents();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        modelo = (DefaultTableModel) tabela.getModel();
+        tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        recarregar();
     }
 
     /**
@@ -26,19 +46,114 @@ public class GestaoPedidos extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        pnlBotoes = new javax.swing.JPanel();
+        btnDetalhe = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+        cmbStatus = new javax.swing.JComboBox<>();
+        btnAplicar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+
+        setLayout(new java.awt.BorderLayout());
+
+        pnlBotoes.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        btnDetalhe.setText("Ver detalhe");
+        btnDetalhe.addActionListener(this::btnDetalheActionPerformed);
+        pnlBotoes.add(btnDetalhe);
+
+        lblStatus.setText("Novo status:");
+        pnlBotoes.add(lblStatus);
+
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ABERTO", "PAGO", "ENVIADO", "ENTREGUE", "CANCELADO" }));
+        pnlBotoes.add(cmbStatus);
+
+        btnAplicar.setText("Aplicar status");
+        btnAplicar.addActionListener(this::btnAplicarActionPerformed);
+        pnlBotoes.add(btnAplicar);
+
+        add(pnlBotoes, java.awt.BorderLayout.PAGE_START);
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nº", "Data", "Cliente", "Status", "Total"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tabela);
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void recarregar() {
+        try {
+            exibidos = controller.listarTodos();
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        modelo.setRowCount(0);
+        for (Pedido p : exibidos) {
+            modelo.addRow(new Object[]{p.getId(), Formato.dataHora(p.getData()), p.getUsuario().getNome(),
+                p.getStatus(), Formato.moeda(p.getValorTotal())});
+        }
+    }
+
+    //Pedido da linha escolhida (avisa se nenhuma estiver escolhida)
+    private Pedido selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um pedido na tabela.", "Aviso",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return null;
+        }
+        return exibidos.get(linha);
+    }
+
+    private void btnDetalheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetalheActionPerformed
+        Pedido p = selecionado();
+        if (p != null) {
+            home.abrirDetalhePedido(p, home::abrirGestaoPedidos);
+        }
+    }//GEN-LAST:event_btnDetalheActionPerformed
+
+    private void btnAplicarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAplicarActionPerformed
+        Pedido p = selecionado();
+        if (p == null) {
+            return;
+        }
+        //o combo guarda os nomes do enum como texto
+        StatusPedido novo = StatusPedido.valueOf((String) cmbStatus.getSelectedItem());
+        //cancelar é irreversível (devolve o estoque), então pede confirmação
+        if (novo == StatusPedido.CANCELADO && JOptionPane.showConfirmDialog(this,
+                "Cancelar o pedido " + p.getId() + "? O estoque será devolvido e não dá para desfazer.",
+                "Confirmar cancelamento", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            controller.alterarStatus(p.getId(), novo);
+        } catch (NegocioException | PersistenciaException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
+        }
+        recarregar();
+    }//GEN-LAST:event_btnAplicarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAplicar;
+    private javax.swing.JButton btnDetalhe;
+    private javax.swing.JComboBox<String> cmbStatus;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JPanel pnlBotoes;
+    private javax.swing.JTable tabela;
     // End of variables declaration//GEN-END:variables
 }
